@@ -3,16 +3,21 @@ import fs from 'node:fs/promises';
 const TOKEN = process.env.NOTION_TOKEN;
 const DATA_SOURCE_ID = process.env.NOTION_DATA_SOURCE_ID;
 const API_VERSION = '2026-12-01';
-const PROPERTY_NAMES = [
-  'Title', 'Source URL', 'Source type', 'Topics', 'Status',
-  'Date added', 'AI synthesis', 'My position', 'Open questions'
-];
 
 if (!TOKEN || !DATA_SOURCE_ID) {
   throw new Error('Missing NOTION_TOKEN or NOTION_DATA_SOURCE_ID');
 }
 
-async function notion(path, options = {}) {
+// Notion's published API limit is approximately 3 requests/second.
+// Keep a small gap between requests and retry transient rate-limit/server errors.
+let lastRequestAt = 0;
+async function notion(path, options = {}, attempt = 0) {
+  const elapsed = Date.now() - lastRequestAt;
+  if (elapsed < 350) {
+    await new Promise(resolve => setTimeout(resolve, 350 - elapsed));
+  }
+
+  lastRequestAt = Date.now();
   const response = await fetch('https://api.notion.com/v1' + path, {
     ...options,
     headers: {
@@ -22,6 +27,16 @@ async function notion(path, options = {}) {
       ...(options.headers || {})
     }
   });
+
+  if ((response.status === 429 || response.status >= 500) && attempt < 5) {
+    const retryAfter = Number(response.headers.get('retry-after'));
+    const backoff = Number.isFinite(retryAfter) && retryAfter > 0
+      ? retryAfter * 1000
+      : Math.min(1000 * (2 ** attempt), 16000);
+    await new Promise(resolve => setTimeout(resolve, backoff));
+    return notion(path, options, attempt + 1);
+  }
+
   const payload = await response.json();
   if (!response.ok) {
     throw new Error('Notion API ' + response.status + ': ' + JSON.stringify(payload));
@@ -49,21 +64,15 @@ const propText = (property) => {
 async function getAllPages() {
   const pages = [];
   let cursor;
-  const query = PROPERTY_NAMES
-    .map(name => 'filter_properties=' + encodeURIComponent(name))
-    .join('&');
 
   do {
-    const result = await notion(
-      '/data_sources/' + DATA_SOURCE_ID + '/query?' + query,
-      {
-        method: 'POST',
-        body: JSON.stringify({
-          page_size: 100,
-          ...(cursor ? { start_cursor: cursor } : {})
-        })
-      }
-    );
+    const result = await notion('/data_sources/' + DATA_SOURCE_ID + '/query', {
+      method: 'POST',
+      body: JSON.stringify({
+        page_size: 100,
+        ...(cursor ? { start_cursor: cursor } : {})
+      })
+    });
     pages.push(...result.results);
     cursor = result.has_more ? result.next_cursor : undefined;
   } while (cursor);
@@ -118,10 +127,13 @@ async function getBlockText(blockId) {
   return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 
-const pages = await getAllPages();
+const pageStubs = await getAllPages();
 const entries = [];
 
-for (const page of pages) {
+for (const stub of pageStubs) {
+  // In API version 2026-12-01, data-source query responses contain only title.
+  // Retrieve each page to obtain the complete property values.
+  const page = await notion('/pages/' + stub.id);
   const properties = page.properties ?? {};
   const title = propText(properties.Title) || 'Untitled entry';
   const body = await getBlockText(page.id);
