@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Curious Mind — A Living Knowledge Journal</title>
+<meta name="description" content="A personal, evolving collection of literature, linguistics, Indian culture, feminism and ideas worth exploring.">
+<style>
+:root{--ink:#24231f;--muted:#716e65;--paper:#f7f4ec;--card:#fffdf8;--line:#e6e0d3;--accent:#8b4d35;--gold:#b58a45;--sage:#66745c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Georgia,"Times New Roman",serif}
+a{color:var(--accent)}button,input,textarea{font:inherit}.shell{max-width:1180px;margin:auto;padding:0 28px}
+header{border-bottom:1px solid var(--line);background:#f7f4eced;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.top{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:700 15px/1.2 Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase}.brand span{color:var(--accent)}nav{display:flex;gap:22px;font:12px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}nav a{text-decoration:none;color:var(--muted)}
+.hero{padding:76px 0 58px;display:grid;grid-template-columns:1.15fr .85fr;gap:55px;align-items:center}.eyebrow{font:12px Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(48px,7vw,82px);line-height:.98;letter-spacing:-.045em;font-weight:normal;margin:18px 0 22px}.hero p{font-size:19px;color:#555147;max-width:620px}.hero-art{min-height:330px;background:linear-gradient(140deg,#d9c9a9,#9e785b 60%,#5a4b3c);border-radius:3px;position:relative;overflow:hidden;padding:28px;display:flex;align-items:end}.hero-art:before{content:"";position:absolute;width:260px;height:330px;right:12%;top:8%;border:1px solid #f2e5c4aa;transform:rotate(8deg);box-shadow:0 12px 45px #34251e55}.hero-art:after{content:"";position:absolute;inset:22px;border:1px solid #f2e5c466}.artquote{position:relative;color:#fff8e9;font-size:27px;line-height:1.2;max-width:260px;text-shadow:0 2px 12px #35271f}
+.meta{font:11px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.intro{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;display:grid;grid-template-columns:180px 1fr;gap:25px}.intro p{margin:0;max-width:780px;color:#575349}
+main{padding:58px 0 90px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px}.section-head h2{font-size:34px;font-weight:normal;margin:0}.section-head p{color:var(--muted);margin:0}
+.searchrow{display:flex;gap:12px;margin:20px 0 28px}.searchrow input{width:min(460px,100%);padding:13px 15px;border:1px solid var(--line);background:var(--card);border-radius:2px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.chapter{background:var(--card);border:1px solid var(--line);padding:23px;min-height:240px;display:flex;flex-direction:column;transition:.2s}.chapter:hover{transform:translateY(-3px);border-color:#c8b99e}.num{font:11px Arial,sans-serif;letter-spacing:.15em;color:var(--accent)}.chapter h3{font-size:24px;font-weight:normal;line-height:1.15;margin:16px 0 9px}.chapter p{font-size:14px;color:var(--muted);margin:0 0 18px}.chapter button,.action{margin-top:auto;align-self:flex-start;background:none;border:0;padding:0;color:var(--accent);cursor:pointer;font:12px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.detail{display:none;margin-top:35px;padding:34px;background:var(--card);border:1px solid var(--line)}.detail.active{display:block}.detail h2{font-weight:normal;font-size:38px;margin:4px 0 12px}.detail h3{font-size:22px;font-weight:normal;margin:30px 0 8px}.detail p,.detail li{color:#504d45}.detail .back{border:1px solid var(--line);padding:9px 13px;background:transparent;cursor:pointer;color:var(--accent);font:12px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}.callout{border-left:3px solid var(--gold);padding:12px 18px;background:#f5f0e5;margin:20px 0}.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.tag{font:11px Arial,sans-serif;border:1px solid var(--line);padding:5px 9px;color:var(--muted)}
+
+.rabbit-board{margin:58px 0 12px;padding-top:34px;border-top:1px solid var(--line)}
+.rabbit-intro{max-width:760px;color:var(--muted);margin:-8px 0 22px;font-size:15px}
+.rabbit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rabbit-card{background:#eee8db;border:1px solid #ded5c5;padding:18px 19px;min-height:125px;display:flex;flex-direction:column;cursor:pointer;text-align:left;color:var(--ink);transition:.2s}
+.rabbit-card:hover,.rabbit-card.active{border-color:var(--accent);background:#e9e0d1;transform:translateY(-2px)}
+.rabbit-card .rabbit-kind{font:10px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.rabbit-card strong{font-size:19px;font-weight:normal;line-height:1.2;margin:10px 0 6px}
+.rabbit-card small{color:var(--muted);font-size:12px}
+.rabbit-detail{display:none;margin-top:14px;padding:25px;background:var(--card);border:1px solid var(--line)}
+.rabbit-detail.active{display:block}
+.rabbit-detail h3{font-size:27px;font-weight:normal;margin:3px 0 10px}
+.rabbit-detail p{color:#504d45;margin:0;white-space:pre-wrap}
+.rabbit-detail .close-rabbit{margin-top:18px;background:none;border:1px solid var(--line);padding:8px 12px;color:var(--accent);cursor:pointer;font:11px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.add{margin-top:52px;background:#eee8db;padding:30px}.add h2{font-weight:normal;font-size:30px;margin:0 0 6px}.add p{color:var(--muted);margin-top:0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid input,.formgrid select,.formgrid textarea{width:100%;padding:12px;border:1px solid #d8d0c1;background:var(--card);border-radius:2px}.formgrid textarea{grid-column:1/-1;min-height:130px;resize:vertical}.formgrid button{background:var(--accent);color:white;border:0;padding:12px 18px;cursor:pointer;justify-self:start}.entries{margin-top:25px}.entry{border-top:1px solid var(--line);padding:15px 0}.entry small{color:var(--muted);font:11px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}.entry h4{font-size:20px;font-weight:normal;margin:5px 0}.entry p{white-space:pre-wrap;margin:0;color:#575349}
+footer{background:#292821;color:#eae4d8;padding:32px 0}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot p{color:#bcb6a9;font-size:13px;margin:0}.foot strong{letter-spacing:.14em;font:12px Arial,sans-serif}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:25px;padding-top:48px}.hero-art{min-height:230px}.grid{grid-template-columns:repeat(2,1fr)}nav{gap:12px}.intro{grid-template-columns:1fr;gap:8px}}
+@media(max-width:540px){.shell{padding:0 18px}.grid{grid-template-columns:1fr}.top{height:auto;min-height:64px;align-items:flex-start;padding:18px 0;flex-direction:column}nav{flex-wrap:wrap}.intro{padding:20px 0}.section-head{display:block}.section-head p{margin-top:8px}.formgrid{grid-template-columns:1fr}.formgrid textarea{grid-column:auto}.detail{padding:20px}.foot{display:block}.foot p{margin-top:12px}}
+</style>
+</head>
+<body>
+<header><div class="shell top"><div class="brand">The <span>Curious</span> Mind</div><nav><a href="#chapters">Chapters</a><a href="#rabbit-holes">Rabbit holes</a><a href="#method">How to use</a><a href="#add">Add a note</a></nav></div></header>
+<div class="shell">
+<section class="hero">
+<div><div class="eyebrow">A living knowledge journal · Volume I</div><h1>The Curious<br><em>Mind.</em></h1><p>A personal atlas of ideas, language, literature, history and culture. A place to follow questions, collect beautiful things, and connect what once seemed unrelated.</p><div class="meta">Curiosity is a practice, not a destination.</div></div>
+<div class="hero-art"><div class="artquote">“The more that you read, the more things you will know.”<br><span style="font-size:14px;letter-spacing:.08em">— Dr. Seuss</span></div></div>
+</section>
+<section class="intro" id="method"><div class="meta">A note to self</div><p>This is not a catalogue of facts to memorise or a project to perform intelligence. It is an evolving record of what I learn, what surprises me, what I question, and how my understanding changes. Read widely. Stay critical. Make connections.</p></section>
+<main id="chapters">
+<div class="section-head"><div><div class="eyebrow">The library</div><h2>Explore the chapters</h2></div><p>A growing map of subjects to explore.</p></div>
+<div class="searchrow"><input id="search" type="search" placeholder="Search chapters and topics…" aria-label="Search chapters"></div>
+<div class="grid" id="chapterGrid"></div>
+<section class="detail" id="detail"><button class="back" onclick="closeDetail()">← All chapters</button><div id="detailContent"></div></section>
+
+<section class="rabbit-board" id="rabbit-holes">
+  <div class="section-head">
+    <div><div class="eyebrow">The side quests</div><h2>Rabbit hole board</h2></div>
+    <p>Separate threads of curiosity. Open one, follow it, leave it, return whenever.</p>
+  </div>
+  <div class="rabbit-intro">These are not chapters or subjects that need to be studied in order. Each is its own little investigation — some are fields, some are books, some are questions, and some are simply reminders.</div>
+  <div class="rabbit-grid" id="rabbitGrid"></div>
+  <div class="meta" id="notionSyncStatus" aria-live="polite">Notion entries load when the sync feed is available.</div>
+  <div class="rabbit-detail" id="rabbitDetail" aria-live="polite"></div>
+</section>
+<section class="add" id="add"><div class="eyebrow">Keep the collection growing</div><h2>Add something you discovered</h2><p>Save a thought, a reading note, a new word or a question. Entries are stored in this browser on this device.</p>
+<form id="entryForm" class="formgrid">
+<input id="entryTitle" placeholder="Title or question" required>
+<select id="entryChapter"><option value="literature">Literature & Language</option><option value="linguistics">Linguistics</option><option value="india">India & Culture</option><option value="feminism">Feminism & Society</option><option value="philosophy">Philosophy & Psychology</option><option value="history">Politics, History & Economics</option><option value="technology">Technology & Science</option><option value="art">Art & Culture</option><option value="commonplace">Commonplace Book</option><option value="rabbit-board">Rabbit hole board</option></select>
+<textarea id="entryBody" placeholder="What did you learn? What surprised you? Add sources or questions to follow up…" required></textarea>
+<button type="submit">Add to my journal</button>
+</form><div class="entries" id="entries"></div>
+</section>
+</main>
+</div>
+<footer><div class="shell foot"><strong>THE CURIOUS MIND</strong><p>An evolving archive · Built for a lifetime of questions.</p></div></footer>
+<script>
+const chapters=[
+{id:"literature",n:"01",title:"Literature & the Art of Language",desc:"Authors, poetry, prose, rhetoric, literary movements and the sentences that stay with us.",sections:[
+["Why read literature?","Literature expands the range of lives and minds we can imaginatively inhabit. It gives us language for experiences we may not yet have named, and lets us examine society, identity, love, power and morality through stories."],
+["A first reading shelf","Jane Austen — Pride and Prejudice: irony, social observation and dialogue.\\nOscar Wilde — The Picture of Dorian Gray: wit, aesthetics and morality.\\nCharlotte Brontë — Jane Eyre: independence, class and women's agency.\\nF. Scott Fitzgerald — The Great Gatsby: symbolism, ambition and the American Dream.\\nVirginia Woolf — To the Lighthouse: time, consciousness and interior life."],
+["Forms worth exploring","Novels tell extended stories; poetry concentrates language, rhythm and image; plays make meaning through dialogue and performance; essays develop arguments; myths carry cultural memory and recurring symbolic patterns."],
+["A reading practice","Keep a commonplace book: collect passages, words, questions and connections. Record your interpretation rather than only copying someone else's. Ask what the author is doing, what assumptions shape the work, and what you think."]
+],tags:["poetry","novels","rhetoric","commonplace book"]},
+{id:"linguistics",n:"02",title:"Linguistics & the Evolution of Languages",desc:"How speech sounds are made, how languages organise them, and how words and languages change.",sections:[
+["What is linguistics?","Linguistics is the scientific study of language. Phonetics studies the physical production, transmission and perception of speech sounds. Phonology studies how a language organises sounds into a system. Morphology studies word structure; syntax studies sentence structure; semantics studies meaning; sociolinguistics studies language in society."],
+["How speech sounds are made","The lungs provide airflow. The vocal folds may vibrate (voicing), while the tongue, lips, teeth and palate shape the airflow. Consonants can be described by place and manner of articulation, and by voicing. For example, /p/ and /b/ are both bilabial stops; their main contrast in English is voicing."],
+["IPA: spelling is not sound","The International Phonetic Alphabet (IPA) represents speech sounds consistently, independently of ordinary spelling. English 'ship' is /ʃɪp/ and 'think' begins with /θ/. The IPA helps compare languages and accents without relying on inconsistent spelling conventions."],
+["How languages change","Languages change through ordinary use across generations. Communities innovate, borrow words, shift pronunciations and reshape grammar. Migration, contact, social identity and separation all contribute. When related communities become less connected, their varieties can diverge."],
+["Language families and sound change","English belongs to the Germanic branch of Indo-European; Hindi belongs to Indo-Aryan, also within Indo-European. Their distant relationship can be studied through systematic correspondences. Grimm's Law describes a set of consonant shifts from Proto-Indo-European to Proto-Germanic, such as the relationship between Latin pater and English father."],
+["Why English spelling is odd","Pronunciation changes while spelling can preserve older forms. The Great Vowel Shift, a series of changes in long-vowel pronunciation in English roughly from the late Middle Ages into the early modern period, helps explain why modern spelling and pronunciation often seem mismatched."],
+["Questions to follow","Why do languages have different sound inventories? How do accents form? What makes a sound feel 'soft' or 'harsh'? How do tone languages work? How did Old English become Modern English? How do Indian language families differ?"]
+],tags:["phonetics","phonology","IPA","historical linguistics","etymology"]},
+{id:"india",n:"03",title:"India: A Civilisation of Many Worlds",desc:"Regional histories, languages, philosophies, traditions, arts and the politics of cultural identity.",sections:[
+["India is plural","India is not one homogeneous culture. Its regions contain distinct and overlapping languages, histories, foodways, religious traditions, arts and social structures. North, South, East, West and Northeast are useful starting points, but not sealed cultural boxes: trade, migration, conquest, pilgrimage and artistic exchange connected them for centuries."],
+["A broad historical map","Ancient: Indus Valley Civilisation, Vedic traditions, Mahajanapadas, Buddhism and Jainism. Classical and early medieval: Mauryas, Guptas, Sangam worlds, Pallavas, Chalukyas, Rashtrakutas, Cholas and Palas. Medieval and early modern: Delhi Sultanate, Vijayanagara, Bahmani Sultanate, Mughals, Marathas, Mysore and many regional powers. Colonial and modern: Company rule, British Raj, reform movements, independence, Partition and the making of the republic."],
+["Regional worlds to explore","South: Sangam literature, Chola maritime networks, Hoysala architecture, Vijayanagara, Bhakti and Carnatic traditions. North: Indo-Gangetic histories, Hindustani music, Bhakti and Sufi traditions, Sultanate and Mughal worlds. East: Bengal's literary and reform movements, Pala history and Odisha temple traditions. West: maritime trade, Rajput and Maratha histories, crafts and painting. Northeast: diverse indigenous nations, languages, oral histories, music and ecological knowledge."],
+["Languages and literary traditions","India includes Indo-Aryan, Dravidian, Austroasiatic and Tibeto-Burman language traditions, among others. Tamil, Kannada, Sanskrit, Urdu, Bengali, Hindi and many more have distinct histories and literary worlds. Explore Sangam poetry and the Tirukkural; Kannada Vachana literature and Kavirajamarga; Sanskrit grammar and poetry; Urdu ghazals; Bengali literature; and the languages of the Northeast and Adivasi communities."],
+["Colonialism, English and prestige","British colonial rule reshaped education, administration and ideas of prestige. Macaulay's 1835 Minute on Indian Education advocated English education for colonial purposes. English later became associated with access to elite education and employment. Its global usefulness is real, but proficiency in English is not a measure of intelligence."],
+["Cultural cringe and linguistic prejudice","Cultural cringe describes the tendency to regard one's own culture as inferior to foreign culture. Linguistic prestige describes the social value attached to particular languages, accents or registers. Mocking Hindi, Kannada, Tamil, or an accent as inherently unsophisticated confuses social status with linguistic worth. At the same time, concerns about Hindi imposition and the protection of regional languages are legitimate questions about power and equality."],
+["Avoid romanticising","Cultural appreciation does not require defending every practice. Study caste, patriarchy, exclusion, religious conflict and historical violence alongside art, philosophy and achievement. Ask whose stories are centred and whose are missing. Cultural confidence is compatible with criticism."]
+],tags:["regional history","languages","colonialism","cultural cringe","pluralism"]},
+{id:"feminism",n:"04",title:"Feminism, Gender & Society",desc:"Women's histories, feminist thought, patriarchy, representation, work and the structures shaping everyday life.",sections:[
+["Starting questions","What is patriarchy, and how does it operate through institutions, customs, family structures and everyday expectations? How do gender roles become normalised? Who benefits from existing arrangements, and who bears their costs?"],
+["A few intellectual starting points","Mary Wollstonecraft — A Vindication of the Rights of Woman. Virginia Woolf — A Room of One's Own. Simone de Beauvoir — The Second Sex. bell hooks — Feminism Is for Everybody. Chimamanda Ngozi Adichie — We Should All Be Feminists."],
+["Feminism is not one single position","Feminist traditions differ in how they understand class, caste, race, sexuality, labour, family, law and political change. Read across perspectives, historical contexts and disagreements rather than treating feminism as a single fixed doctrine."],
+["India-specific questions","Explore Savitribai Phule and Jyotirao Phule, Pandita Ramabai, Tarabai Shinde, Begum Rokeya, B. R. Ambedkar's work on caste and gender, and contemporary Dalit and Adivasi feminist thought. Ask how caste, class, religion, region and gender intersect."]
+],tags:["patriarchy","women's history","feminist theory","intersectionality"]},
+{id:"philosophy",n:"05",title:"Philosophy & Psychology",desc:"Ethics, identity, consciousness, human behaviour and the ideas that help us examine a life.",sections:[
+["Questions before answers","What makes a life meaningful? What do we owe other people? How much of the self is shaped by society? What is a good life, and who gets to define it?"],
+["Traditions to map","Stoicism, existentialism, absurdism, empiricism, rationalism, utilitarianism, virtue ethics, Buddhist philosophy and Indian schools such as Nyaya, Samkhya, Vedanta and Charvaka."],
+["A useful reading habit","Distinguish a philosopher's claim from your interpretation of it. Identify premises, evidence, conclusions and objections. Write down the strongest counterargument you can find."]
+],tags:["ethics","existentialism","identity","psychology"]},
+{id:"history",n:"06",title:"Politics, History & Economics",desc:"How power, institutions, ideas, economies and historical events shape societies.",sections:[
+["Political ideas","Explore liberalism, socialism, conservatism, Marxism, nationalism, feminism, democracy, sovereignty and fascism. Learn each tradition in its historical context before judging it."],
+["History as inquiry","Ask what happened, who recorded it, what evidence survives, what perspectives are absent and how historians disagree. Separate primary sources from later interpretation."],
+["Economics in everyday life","Explore markets, labour, property, inequality, public goods, institutions, colonial extraction, industrialisation and the distribution of opportunity."]
+],tags:["political theory","economic history","democracy","power"]},
+{id:"technology",n:"07",title:"Technology & Science",desc:"The systems, discoveries and engineering decisions that shape the modern world.",sections:[
+["Questions to keep","Why is NVIDIA influential? What makes TSMC strategically important? What happens inside a data centre? How do open-source companies make money? When should a startup build versus buy technology?"],
+["A first-principles approach","For each technology, understand the problem it solves, the physical or computational principles involved, the system architecture, the economics and the trade-offs."]
+],tags:["computing","AI","semiconductors","science"]},
+{id:"art",n:"08",title:"Art, Music & Culture",desc:"Visual art, architecture, music, mythology, cinema and the symbols societies leave behind.",sections:[
+["Art movements","Explore the Renaissance, Baroque, Romanticism, Realism, Impressionism, Surrealism, Modernism and contemporary art. Ask what each movement reacted against and what it made newly visible."],
+["Indian art and performance","Explore temple architecture, miniature painting, Madhubani, Warli, Gond art, Bharatanatyam, Kathak, Odissi, Hindustani and Carnatic music, theatre and regional folk performance."],
+["Myth and cultural memory","Greek, Roman, Norse and Indian mythologies supply stories and symbols that continue to appear in literature, politics, art and everyday speech."]
+],tags:["art history","architecture","music","mythology"]},
+{id:"commonplace",n:"09",title:"My Commonplace Book",desc:"A growing collection of words, phrases, passages, quotations, observations and ideas worth returning to.",sections:[
+["Words and expressions","I daresay — I would venture to say.\\nPray tell — an old-fashioned, playful request for someone to explain.\\nWistful — full of yearning or melancholy.\\nSardonic — grimly or scornfully humorous.\\nMagnanimous — generous or forgiving, especially towards a rival.\\nAphorism — a concise statement expressing a general truth."],
+["A note on 'Old English'","Expressions such as 'pray tell' and 'I daresay' are old-fashioned or archaic in modern usage; they are not Old English. Old English is the early medieval language of works such as Beowulf and is substantially different from present-day English."],
+["How to collect","For each word or passage, note its source, meaning, context, a sentence of your own and a related or contrasting term. Prefer words encountered in real reading over memorising long lists."]
+],tags:["vocabulary","quotations","phrases","observations"]}
+];
+
+const rabbitTopics=[
+{id:"f1",kind:"History · Sport · Technology",title:"F1 history",short:"The sport, its rivalries and its evolution.",body:"Explore Formula 1 as more than a racing series: its origins, teams, drivers, rivalries, circuits, regulations, engineering breakthroughs, safety changes and business model.\n\nQuestions to follow: How have regulations changed the cars? How did particular teams build dynasties? How do sponsorship, constructors' revenue and commercial rights work? How have safety standards evolved?"},
+{id:"politics",kind:"Politics · Ideas",title:"Political concepts",short:"A vocabulary for understanding power and society.",body:"Build a clear, historically grounded understanding of concepts such as liberalism, socialism, conservatism, Marxism, nationalism, sovereignty, democracy, fascism, the state and citizenship.\n\nFor each concept, record its origins, central claims, major thinkers, variations, criticisms and examples. Pay attention to how the same word can be used differently across contexts."},
+{id:"philosophy",kind:"Philosophy",title:"Philosophy",short:"Questions about truth, morality, identity and life.",body:"Follow questions about what we can know, what makes an action right, whether we have free will, what makes a person who they are, and what a meaningful life might be.\n\nPossible trails: epistemology, ethics, metaphysics, existentialism, absurdism, Stoicism, Indian philosophical schools and philosophy of mind."},
+{id:"technology",kind:"Technology · Industry",title:"Technology and industry",short:"How technologies and companies shape the world.",body:"Investigate how industries work, how companies make money, why some technologies become infrastructure, and how engineering decisions connect to economics and geopolitics.\n\nPossible trails: semiconductors and TSMC, NVIDIA and GPUs, data centres, open-source business models, platform economics, supply chains, and build-versus-buy decisions."},
+{id:"pharmacology",kind:"Medicine · Science",title:"Medicine: pharmacology",short:"How medicines interact with the body.",body:"Learn the foundations of pharmacology: receptors, agonists and antagonists, neurotransmitters, pharmacokinetics, pharmacodynamics, metabolism, drug development and clinical trials.\n\nKeep mechanism, evidence and marketing distinct. Use this as an educational reading trail, not as a guide to self-diagnosis or changing medication."},
+{id:"economics",kind:"Economics · Finance",title:"Economics, currency, money, markets, stocks and finance",short:"How money, markets and financial systems work.",body:"Start with what money does and how it is created; then explore currency, inflation, interest rates, central banks, commercial banks, bonds, stocks, markets, company valuation, risk, returns and financial institutions.\n\nA useful habit: connect each new term to a real-world example, and distinguish economic explanation from investment recommendation."},
+{id:"alife",kind:"Literature · Reading trail",title:"A Little Life",short:"A dedicated reading and reflection thread.",body:"Keep notes on the novel's characters, structure, themes, narrative choices, emotional effect and critical reception.\n\nQuestions to return to: How does the novel represent friendship, suffering, memory and care? What does its narrative ask of the reader? Where do your own interpretations change as you read?"},
+{id:"sixth",kind:"Fiction · To identify",title:"Sixth Faction",short:"A placeholder for a story or world to investigate.",body:"Keep this as its own thread for now. Add the exact work, author or creator, context, and what caught your attention when you return to it. The label is preserved as you wrote it rather than guessing what it refers to."},
+{id:"hunger",kind:"Literature · Fictional worlds",title:"The Hunger Games prequel",short:"Power, propaganda and the making of a political story.",body:"Explore the prequel alongside the original series: the origins of power, propaganda, spectacle, class, rebellion, surveillance and political narratives.\n\nTrack how the prequel changes or complicates your understanding of the original books, and note recurring symbols, character motivations and historical parallels."},
+{id:"aibooks",kind:"Reading list · AI",title:"AI bonus-mark books",short:"A reading shelf for artificial intelligence.",body:"Keep a dedicated list of books and material related to artificial intelligence: its history, technical foundations, capabilities, limitations, economics, ethics and social consequences.\n\nFor each item, add the title, author, why it caught your attention, key ideas, and questions to investigate further."},
+{id:"linguistics",kind:"Language · Science",title:"Linguistics",short:"How language works, changes and carries identity.",body:"Explore phonetics and phonology, how speech sounds are produced, the IPA, language families, etymology, historical sound change, accents, writing systems, syntax, semantics and sociolinguistics.\n\nKeep connecting the mechanics of language to culture, identity, prestige, power and the history of communities."},
+{id:"psychiatry",kind:"Medicine · Psychology · Fiction",title:"Psychiatry and things from Shutter Island",short:"Psychiatry, perception, memory and representation.",body:"Use the film as a doorway into questions about the history of psychiatry, mental-health institutions, diagnosis, memory, perception, delusion, trauma and the ethics of treatment.\n\nKeep fictional storytelling separate from clinical evidence. Note which questions are raised by the film and which need independent research."},
+{id:"500days",kind:"Film · Relationships · Perspective",title:"500 Days of Summer: rewatches, projection & situationships",short:"How changing life experience changes the way we read Tom and Summer.",body:"A reading of Anoushka’s essay, ‘Why 500 Days of Summer Is One of My Letterboxd Top 4 Films’ (8 October 2026). The author revisits the film at different ages and notices her identification shifting between Summer and Tom. Her final position moves beyond deciding who is right: the film captures how two people can attach different meanings to the same intimacy.\n\nCentral ideas\n• A viewer’s interpretation changes as their own experiences change; each rewatch becomes a self-portrait.\n• In a situationship, affectionate, couple-like moments can create hope even when the two people have not agreed on what the relationship means.\n• Tom’s hurt can be real while his expectations may also involve projection and a refusal to accept signals.\n• Summer’s stated lack of interest in commitment matters, but the author asks whether her behaviour also created ambiguity.\n• The author’s claim that both are equally to blame deserves scrutiny: mutual contribution does not automatically mean equal responsibility.\n\nQuestions to think through\n1. Does the author discover new truths about the film, or recognise new parts of herself?\n2. When someone says they do not want commitment but behaves affectionately, what responsibility do they have for the meaning the other person takes from it?\n3. Can someone be genuinely hurt and still partly responsible for their own expectations?\n4. Is the ending about destiny and soulmates, or learning to move forward without needing one relationship to have been ‘the one’?\n\nFurther trails: restricted narration and audience sympathy; the Manic Pixie Dream Girl trope; projection and idealisation; explicit expectations versus implicit signals; non-linear storytelling.",notionUrl:"https://app.notion.com/p/43f6ccd4ca21818198a2f06bb32fdf7f",sourceUrl:"https://an0hmaly.substack.com/p/why-500-days-of-summer-is-one-of"}
+];
+function renderRabbitTopics(){
+ const root=document.getElementById('rabbitGrid');
+ root.innerHTML='';
+ rabbitTopics.forEach(t=>{
+  const b=document.createElement('button');b.type='button';b.className='rabbit-card';b.dataset.id=t.id;
+  const kind=document.createElement('span');kind.className='rabbit-kind';kind.textContent=t.kind;
+  const title=document.createElement('strong');title.textContent=t.title;
+  const short=document.createElement('small');short.textContent=t.short;
+  b.append(kind,title,short);
+  b.addEventListener('click',()=>openRabbit(t.id,b));
+  root.appendChild(b);
+ });
+}
+function openRabbit(id,button){
+ const t=rabbitTopics.find(x=>x.id===id);if(!t)return;
+ document.querySelectorAll('.rabbit-card').forEach(x=>x.classList.toggle('active',x===button));
+ const panel=document.getElementById('rabbitDetail');
+ panel.innerHTML='';
+ const kind=document.createElement('div');kind.className='eyebrow';kind.textContent=t.kind;
+ const title=document.createElement('h3');title.textContent=t.title;
+ const body=document.createElement('p');body.textContent=t.body;
+ panel.append(kind,title,body);
+ if(t.notionUrl||t.sourceUrl){
+  const links=document.createElement('div');links.className='tags';
+  if(t.notionUrl){const a=document.createElement('a');a.className='tag';a.href=t.notionUrl;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open research in Notion ↗';links.appendChild(a);}
+  if(t.sourceUrl){const a=document.createElement('a');a.className='tag';a.href=t.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Read original essay ↗';links.appendChild(a);}
+  panel.appendChild(links);
+ }
+ const close=document.createElement('button');close.className='close-rabbit';close.textContent='Close topic';close.addEventListener('click',()=>{panel.classList.remove('active');document.querySelectorAll('.rabbit-card').forEach(x=>x.classList.remove('active'));});
+ panel.append(close);panel.classList.add('active');
+ panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+const grid=document.getElementById('chapterGrid'),detail=document.getElementById('detail'),detailContent=document.getElementById('detailContent');
+function renderCards(filter=''){grid.innerHTML='';chapters.filter(c=>(c.title+' '+c.desc+' '+c.tags.join(' ')).toLowerCase().includes(filter.toLowerCase())).forEach(c=>{let el=document.createElement('article');el.className='chapter';el.innerHTML=`<div class="num">CHAPTER ${c.n}</div><h3>${c.title}</h3><p>${c.desc}</p><button onclick="openDetail('${c.id}')">Explore chapter →</button>`;grid.appendChild(el)})}
+function openDetail(id){let c=chapters.find(x=>x.id===id);if(!c)return;detailContent.innerHTML=`<div class="eyebrow">Chapter ${c.n}</div><h2>${c.title}</h2><p>${c.desc}</p>`+c.sections.map(s=>`<h3>${s[0]}</h3><p>${s[1].replace(/\n/g,'<br>')}</p>`).join('')+`<div class="tags">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`;detail.classList.add('active');detail.scrollIntoView({behavior:'smooth',block:'start'})}
+function closeDetail(){detail.classList.remove('active');document.getElementById('chapters').scrollIntoView({behavior:'smooth'})}
+document.getElementById('search').addEventListener('input',e=>renderCards(e.target.value));
+const key='curiousMindEntriesV1';
+function getEntries(){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []}}
+function renderEntries(){let list=document.getElementById('entries'),items=getEntries();list.innerHTML=items.length?'<div class="meta">Your saved additions</div>':'';items.slice().reverse().forEach(item=>{let div=document.createElement('div');div.className='entry';let small=document.createElement('small');small.textContent=item.date+' · '+item.chapter;let h=document.createElement('h4');h.textContent=item.title;let p=document.createElement('p');p.textContent=item.body;div.append(small,h,p);list.append(div)})}
+document.getElementById('entryForm').addEventListener('submit',e=>{e.preventDefault();let items=getEntries();items.push({title:document.getElementById('entryTitle').value,chapter:document.getElementById('entryChapter').selectedOptions[0].text,body:document.getElementById('entryBody').value,date:new Date().toLocaleDateString()});localStorage.setItem(key,JSON.stringify(items));e.target.reset();renderEntries()});
+renderCards();renderRabbitTopics();renderEntries();
+
+// Read-only public feed generated by the scheduled Notion sync workflow.
+async function loadNotionEntries(){
+ try{
+  const response=await fetch('./data/entries.json',{cache:'no-store'});
+  if(!response.ok) return;
+  const payload=await response.json();
+  const dynamic=(payload.entries||[]).map((entry,index)=>({
+   id:'notion-'+entry.id,
+   kind:[...(entry.topics||[]),entry.sourceType,entry.status].filter(Boolean).join(' · ')||'Research entry',
+   title:entry.title,
+   short:entry.aiSynthesis||entry.body||'A research entry from The Curious Mind.',
+   body:[entry.aiSynthesis,entry.body,entry.openQuestions?'Questions to consider\n'+entry.openQuestions:'',entry.myPosition?'My position\n'+entry.myPosition:''].filter(Boolean).join('\n\n'),
+   notionUrl:entry.notionUrl,
+   sourceUrl:entry.sourceUrl
+  }));
+  // Keep the hand-curated rabbit holes and append every Notion database record.
+  rabbitTopics.push(...dynamic);
+  renderRabbitTopics();
+  const stamp=document.getElementById('notionSyncStatus');
+  if(stamp) stamp.textContent=`${payload.count||dynamic.length} Notion entries · synced ${new Date(payload.syncedAt).toLocaleString()}`;
+ }catch(error){console.warn('Notion feed unavailable; showing curated content only.',error);}
+}
+loadNotionEntries();
+</script>
+</body></html>
