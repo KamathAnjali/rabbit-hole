@@ -36,6 +36,8 @@ footer{background:#292821;color:#eae4d8;padding:32px 0}.foot{display:flex;justif
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:25px;padding-top:48px}.hero-art{min-height:230px}.grid{grid-template-columns:repeat(2,1fr)}nav{gap:12px}.intro{grid-template-columns:1fr;gap:8px}}
 @media(max-width:540px){.shell{padding:0 18px}.grid{grid-template-columns:1fr}.top{height:auto;min-height:64px;align-items:flex-start;padding:18px 0;flex-direction:column}nav{flex-wrap:wrap}.intro{padding:20px 0}.section-head{display:block}.section-head p{margin-top:8px}.formgrid{grid-template-columns:1fr}.formgrid textarea{grid-column:auto}.detail{padding:20px}.foot{display:block}.foot p{margin-top:12px}}
 </style>
+  <link rel="stylesheet" href="assets/editorial.css">
+  <script src="assets/editorial.js" defer></script>
 </head>
 <body>
 <header><div class="shell top"><div class="brand">The <span>Curious</span> Mind</div><nav><a href="#chapters">Chapters</a><a href="#rabbit-holes">Rabbit holes</a><a href="#method">How to use</a><a href="#add">Add a note</a></nav></div></header>
@@ -211,6 +213,6 @@ async function loadNotionEntries(){
   if(stamp) stamp.textContent=`${payload.count||dynamic.length} Notion entries · synced ${new Date(payload.syncedAt).toLocaleString()}`;
  }catch(error){console.warn('Notion feed unavailable; showing curated content only.',error);}
 }
-loadNotionEntries();
+// Notion entries are rendered by assets/editorial.js.
 </script>
 </body></html>
