@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" role="img" aria-labelledby="title desc">
+<title id="title">A scholar's desk of curiosities</title><desc id="desc">An antique collage of a marble bust, globe, botanical studies, landscape postcard, moon and architectural drawing.</desc>
+<defs>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="paper" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 2h8M2 0v8" stroke="#b99d76" stroke-opacity=".12" stroke-width=".5"/></pattern>
+ <linearGradient id="stone" x2="1" y2="1"><stop stop-color="#e8dcc3"/><stop offset=".55" stop-color="#b8a68b"/><stop offset="1" stop-color="#7e6c56"/></linearGradient>
+ <linearGradient id="land" x2="0" y2="1"><stop stop-color="#b9c0ad"/><stop offset="1" stop-color="#8f9871"/></linearGradient>
+ <clipPath id="landclip"><path d="M365 125l215 22 1 146-217-18z"/></clipPath>
+</defs>
+<!-- handwritten orbit and stars -->
+<g fill="none" stroke="#947754" stroke-width="1.5" opacity=".8"><path d="M22 140C70 63 145 36 232 64" stroke-dasharray="3 7"/><path d="M95 40l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path d="M617 40l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></g>
+<g fill="#9a7050" opacity=".85"><circle cx="577" cy="52" r="3"/><circle cx="596" cy="75" r="2"/><circle cx="633" cy="96" r="2.4"/></g>
+<!-- globe card -->
+<g transform="rotate(-7 184 225)" filter="url(#shadow)">
+ <path d="M52 96l224-12 18 250-224 9z" fill="#e9d9bb" stroke="#c6ad87" stroke-width="2"/>
+ <path d="M62 106l204-10 16 226-207 8z" fill="url(#paper)"/>
+ <circle cx="166" cy="196" r="73" fill="#c7b78e" stroke="#8b704c" stroke-width="4"/>
+ <ellipse cx="166" cy="196" rx="32" ry="73" fill="none" stroke="#917b58" stroke-width="1.5"/>
+ <path d="M96 196h140M102 166q64 28 128 0M102 225q64-28 128 0" fill="none" stroke="#917b58" stroke-width="1.3"/>
+ <path d="M142 136l18 15 9 20-14 13-3 24-17 5-9 22-18-16-3-29 13-17zM183 223l19-13 17 5 12 23-15 20-22-8z" fill="#829071" stroke="#69765f" stroke-width="1"/>
+ <path d="M166 270v42m-28 4h56m-47-2q19-20 38 0" stroke="#796344" stroke-width="4" fill="none"/>
+</g>
+<!-- moon / night card -->
+<g transform="rotate(5 540 93)" filter="url(#shadow)"><path d="M435 28l173 7 7 139-175-7z" fill="#29333b" stroke="#e0cba7" stroke-width="6"/><path d="M435 28l173 7 7 139-175-7z" fill="url(#paper)" opacity=".08"/>
+ <circle cx="537" cy="91" r="37" fill="#d4bc8f"/><circle cx="550" cy="80" r="35" fill="#29333b"/>
+ <g fill="#e7d2a9"><circle cx="474" cy="69" r="2"/><circle cx="487" cy="112" r="2"/><circle cx="587" cy="61" r="2"/><circle cx="568" cy="137" r="1.7"/><path d="M488 45l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></g>
+</g>
+<!-- landscape postcard -->
+<g transform="rotate(4 463 201)" filter="url(#shadow)">
+ <path d="M355 117l225 11 2 164-227-10z" fill="#f2e5cc" stroke="#c5ae88" stroke-width="3"/>
+ <g clip-path="url(#landclip)">
+  <rect x="360" y="121" width="226" height="165" fill="#d5d0b5"/>
+  <path d="M350 220q65-96 132-46t120 7v118H350z" fill="#9ba68b"/>
+  <path d="M354 243q68-82 123-37t128-5v105H354z" fill="url(#land)"/>
+  <path d="M358 260q86-57 147-35t104 1v93H358z" fill="#a98e69"/>
+  <g fill="#9b7854" stroke="#655944" stroke-width="2"><path d="M452 185h33v42h-33zM458 169h22v16h-22zM482 195h30v32h-30zM490 181h15v14h-15zM521 207h24v22h-24z"/><path d="M444 185l25-23 25 23M476 195l20-18 22 18M517 207l16-14 16 14" fill="#e1c99e"/></g>
+  <g stroke="#53634a" stroke-width="3"><path d="M551 189v65m16-72v69m-28-65v66"/></g>
+ </g>
+</g>
+<!-- central marble bust -->
+<g filter="url(#shadow)">
+ <path d="M250 454q24-64 73-81l27-22 20-30h85l22 36 50 28q33 17 41 69z" fill="url(#stone)" stroke="#8c7a62" stroke-width="2"/>
+ <path d="M343 365q18-52 9-87-22-21-17-65 4-62 60-74 61-11 88 43 20 37-3 78-11 18-3 50l31 46-51 45-75 7-43-26z" fill="url(#stone)" stroke="#86755e" stroke-width="2"/>
+ <!-- hair cap and curls -->
+ <path d="M334 247q-26-83 36-117 57-31 107 11 34 28 23 92l-18-18-3-40-25-29-37 5-18-18-21 22-29 3-8 39z" fill="#9d917c" stroke="#756650" stroke-width="3"/>
+ <g fill="none" stroke="#716650" stroke-width="5" stroke-linecap="round">
+  <path d="M345 209q-26-27-2-48 20-17 29 2 9 17-7 26M365 173q-9-24 12-32 20-5 25 14M397 145q2-25 26-24 19 4 16 23M433 148q12-24 34-12 18 14 3 30M459 177q25-18 37 7 7 20-13 28M334 229q-25-4-27 20 1 20 21 21"/>
+ </g>
+ <!-- facial planes -->
+ <path d="M381 220q20-12 38-2M432 215q18-12 34 0" fill="none" stroke="#625742" stroke-width="3" stroke-linecap="round"/>
+ <path d="M421 223l-9 48 16 7" fill="none" stroke="#8c7a62" stroke-width="3"/>
+ <path d="M397 300q26 18 52 0" fill="none" stroke="#77664f" stroke-width="3" stroke-linecap="round"/>
+ <path d="M382 322q30 14 64 0" fill="none" stroke="#aa9678" stroke-width="5"/>
+ <path d="M369 380q-15 23-5 75m117-76q12 27 4 75" fill="none" stroke="#74654e" stroke-width="3"/>
+</g>
+<!-- botanical sheet -->
+<g transform="rotate(-8 98 365)" filter="url(#shadow)">
+ <path d="M25 279l150-10 16 195-151 9z" fill="#e9d7b7" stroke="#c4ad86" stroke-width="2"/>
+ <path d="M45 447q55-55 85-145" fill="none" stroke="#68764f" stroke-width="3"/>
+ <g fill="#89916c" stroke="#63734d" stroke-width="1.5">
+  <path d="M79 405q-55-2-35-42 38-3 35 42zM92 380q43-32 50 7-22 29-50-7zM104 345q-43-4-28-38 32-6 28 38zM118 316q34-28 44 2-19 25-44-2zM65 430q-31-23-16-43 28 7 16 43z"/>
+ </g>
+ <g fill="#aa7054"><circle cx="126" cy="288" r="9"/><circle cx="143" cy="281" r="8"/><circle cx="134" cy="271" r="8"/><circle cx="156" cy="292" r="8"/></g>
+</g>
+<!-- architectural line sketch -->
+<g transform="rotate(2 591 395)" fill="none" stroke="#786b59" stroke-width="2" opacity=".9">
+ <path d="M500 451h170M517 451v-48h19v48m-19-48l10-21 9 21m22 48v-63h43v63m-43-63l21-26 22 26m22 63v-54h29v54m-29-54l15-18 14 18"/>
+ <path d="M553 388h29m-24 12h19m-19 12h19M610 412h12m-12 12h12M540 430h5m21-6v12m30-18v20"/>
+ <path d="M495 460q84-16 176 0M512 466q74-8 153 0" stroke-dasharray="3 5"/>
+</g>
+<!-- torn note -->
+<g transform="rotate(-4 584 274)" filter="url(#shadow)">
+ <path d="M558 210l113-5 9 120-117 7-8-13 5-14-5-13 5-16-4-14z" fill="#eddcbf" stroke="#d0b991" stroke-width="2"/>
+ <text x="572" y="244" font-family="Georgia,serif" font-style="italic" font-size="18" fill="#5e4938">questions</text>
+ <text x="581" y="272" font-family="Georgia,serif" font-style="italic" font-size="18" fill="#5e4938">books</text>
+ <text x="578" y="300" font-family="Georgia,serif" font-style="italic" font-size="18" fill="#5e4938">ideas · people · places</text>
+</g>
+<g fill="#a45b3d"><path d="M667 171q-14-18 4-29 18 12-4 29zm13-24q-4-22 18-22 6 20-18 22zm-21 22q-23 5-24-15 19-10 24 15z"/></g>
+<g stroke="#65724c" stroke-width="3" fill="none"><path d="M668 165q0 80-25 140m23-102q26-16 37-42m-46 72q-27-10-33-33"/></g>
+</svg>
