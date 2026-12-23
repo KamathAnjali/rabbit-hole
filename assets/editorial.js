@@ -9,6 +9,9 @@
   const root = main ? main.parentElement : document.querySelector('.shell');
   const rabbitBoard = document.getElementById('rabbit-holes');
   if (!root || !main || !rabbitBoard) return;
+  // Remove the original static hero so the illustrated homepage is the only hero.
+  const legacyHero = document.querySelector('.shell > .hero');
+  if (legacyHero) legacyHero.remove();
   const header = document.querySelector('header');
   if (header) header.id = 'top';
   const nav = document.querySelector('header nav');
@@ -41,7 +44,7 @@
   const explore=make('a','hero-link'); explore.href='#chapters'; explore.append(document.createTextNode('Explore the Library'),make('span','arrow','→'));
   actions.append(explore); copy.append(actions);
   const art=make('div','hero-art');
-  const artImg=document.createElement('img'); artImg.src='assets/hero-collage.webp'; artImg.alt='A collage of a classical marble bust, antique globe, botanical sketch, landscape postcard and architectural drawing'; artImg.loading='eager';
+  const artImg=document.createElement('img'); artImg.src='assets/hero-collage.svg?v=2'; artImg.alt='A collage of a classical marble bust, antique globe, botanical sketch, landscape postcard and architectural drawing'; artImg.loading='eager';
   const note=make('div','hero-note','questions\\nbooks\\nideas\\npeople\\nplaces'); art.append(artImg,note);
   hero.append(copy,art);
   const topics=make('section','topics-section'); topics.id='topics';
@@ -64,7 +67,7 @@
   });
   topics.append(topicsBar,topicRow);
   const recent=make('section','home-recent');recent.id='recently-explored';
-  const study=make('div','study-visual');const studyImg=document.createElement('img');studyImg.src='assets/study-window.webp';studyImg.alt='A sunlit reading nook with books, ivy and a cup of tea';studyImg.loading='lazy';study.append(studyImg);
+  const study=make('div','study-visual');const studyImg=document.createElement('img');studyImg.src='assets/study-window.svg?v=2';studyImg.alt='A sunlit reading nook with books, ivy and a cup of tea';studyImg.loading='lazy';study.append(studyImg);
   const recentMain=make('div','recent-main');
   const recentBar=make('div','section-bar');recentBar.append(make('h2','','Recently Explored'),make('span','bar'));
   const viewAll=make('a','','VIEW ALL →');viewAll.href='#research';recentBar.append(viewAll);
@@ -72,7 +75,7 @@
   recentMain.append(recentBar,list);
   const quote=make('aside','quote-side');
   const paper=make('div','quote-paper');paper.append(make('p','','“A mind that is not curious is not alive.”'),make('div','quote-attr','A NOTE TO SELF'));
-  const doodle=document.createElement('img');doodle.className='quote-doodle';doodle.src='assets/architecture-sketch.webp';doodle.alt='A fine-ink architectural sketch';doodle.loading='lazy';
+  const doodle=document.createElement('img');doodle.className='quote-doodle';doodle.src='assets/architecture-sketch.svg?v=2';doodle.alt='A fine-ink architectural sketch';doodle.loading='lazy';
   quote.append(paper,doodle);
   recent.append(study,recentMain,quote);
   home.append(hero,topics,recent);
