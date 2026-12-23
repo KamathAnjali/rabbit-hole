@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+<defs><pattern id="p" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#c9b797" stroke-opacity=".18" stroke-width=".7"/></pattern></defs>
+<g fill="none" stroke="#6b563d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<!-- literature books -->
+<g transform="translate(20 20)"><path d="M40 119q72-28 148-4v28q-76-24-148 4z" fill="#9a6043"/><path d="M31 86q78-25 160-2v28q-82-23-160 2z" fill="#b18c59"/><path d="M51 52q72-20 142 1v26q-70-21-142-1z" fill="#788166"/><path d="M58 55v25m15-29v28m-26 7v29m22-34v28m-30 12v29m22-34v29"/></g>
+<!-- history globe -->
+<g transform="translate(325 20)"><circle cx="120" cy="82" r="63" fill="#d9c69d"/><path d="M64 71q50-25 108 1M61 94q60-20 119 0M120 20q-30 65 0 124m0-124q30 65 0 124" /><path d="M77 58l18-13 13 10 9 20-19 17-17-7-9-17m67 23l18 5-4 25-23 6-12-18z" fill="#7d8b6a"/><path d="M120 145v25m-35 12h70m-59-1l14-16h20l14 16"/></g>
+<!-- politics globe/column -->
+<g transform="translate(625 20)"><path d="M43 63h154M54 63q65-73 132 0" fill="#d9c69d"/><path d="M63 63v80m34-80v80m34-80v80m34-80v80M49 145h145m-157 13h169" /><path d="M75 44l47-26 49 26" fill="none"/></g>
+<!-- society wave -->
+<g transform="translate(20 220)"><path d="M18 127q49-105 106-71 36 22 58 3-14 55-61 52-51-5-75 50-19-20-28-34z" fill="#73889a"/><path d="M24 125q50-72 99-40 30 19 55 2m-130 38q46-46 86-22 24 13 47 4" stroke="#f1e4ce" stroke-width="7"/></g>
+<!-- feminism flower -->
+<g transform="translate(325 220)" stroke="#7d6b46"><path d="M120 176V59m0 88q-43-30-65-66m65 43q35-36 54-64" stroke="#64734e"/><g fill="#ba7658"><ellipse cx="120" cy="48" rx="19" ry="38"/><ellipse cx="120" cy="48" rx="19" ry="38" transform="rotate(60 120 48)"/><ellipse cx="120" cy="48" rx="19" ry="38" transform="rotate(120 120 48)"/><circle cx="120" cy="48" r="13" fill="#d0ad65"/></g><path d="M120 117q-44-32-51 7 26 24 51-7zm0 25q41-35 50 4-26 26-50-4z" fill="#89916c"/></g>
+<!-- technology chip -->
+<g transform="translate(625 220)"><rect x="73" y="53" width="94" height="94" rx="8" fill="#c6b18c"/><rect x="94" y="74" width="52" height="52" fill="#7c826a"/><path d="M91 36v17m28-17v17m28-17v17m28-17v17m-84 94v17m28-17v17m28-17v17m28-17v17M55 64h18m-18 28h18m-18 28h18m94-56h18m-18 28h18m-18 28h18"/></g>
+<!-- mind brain -->
+<g transform="translate(20 420)"><path d="M99 43q-25-31-46-1-20 26 1 48-13 32 20 42 19 28 42 8 24 20 44-7 34-10 21-41 22-36-10-55-22-17-45 6-11-17-27 0z" fill="#d7c7aa"/><path d="M119 39v105m-21-96q-26 15-7 36-27 8-12 35m39-69q29-12 27 21 25 13 4 33m-51 4q-16-14-30 0m55-2q20-14 32 1"/></g>
+<!-- science saturn -->
+<g transform="translate(325 420)"><circle cx="120" cy="91" r="48" fill="#d5bd91"/><ellipse cx="120" cy="91" rx="100" ry="28" transform="rotate(-23 120 91)" stroke="#927b59" stroke-width="10"/><ellipse cx="120" cy="91" rx="100" ry="28" transform="rotate(-23 120 91)" stroke="#e7d9bb" stroke-width="4"/><path d="M174 31l5-15 5 15 15 5-15 5-5 15-5-15-15-5z" fill="#9c744c" stroke="none"/></g>
+<!-- places skyline -->
+<g transform="translate(625 420)"><path d="M28 153h220M48 153V86h38v67m-38-67l19-28 19 28m28 67V62h54v91m-54-91l27-38 27 38m22 91V94h39v59m-39-59l20-25 19 25" fill="#dfceb0"/><path d="M63 109h7m-7 16h7m58-40h7m20 0h7m-35 24h7m20 0h7m51 2h7m20 0h7"/></g>
+</g><rect width="900" height="600" fill="url(#p)" opacity=".4"/></svg>
