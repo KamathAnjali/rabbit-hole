@@ -1,168 +1,164 @@
-
 (() => {
-  const el = (tag, cls, value) => {
+  const make = (tag, cls, text) => {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
-    if (value !== undefined) node.textContent = value;
+    if (text !== undefined) node.textContent = text;
     return node;
   };
-
+  const main = document.querySelector('main');
+  const root = main ? main.parentElement : document.querySelector('.shell');
+  const rabbitBoard = document.getElementById('rabbit-holes');
+  if (!root || !main || !rabbitBoard) return;
   const header = document.querySelector('header');
   if (header) header.id = 'top';
   const nav = document.querySelector('header nav');
-  if (nav) nav.innerHTML = '<a href="#research">Reading room</a><a href="#chapters">Subjects</a><a href="#rabbit-holes">Side notes</a><a href="#add">Commonplace</a>';
+  if (nav) {
+    nav.innerHTML = '<a href="#top" aria-current="page">Home</a><a href="#chapters">Library</a><a href="#topics">Topics⌄</a><a href="#rabbit-holes">Rabbit Holes</a><a href="#add">Commonplace</a><a href="#method">About</a>';
+    const tools = make('div','nav-tools');
+    const searchLink = make('a','','⌕'); searchLink.href='#research'; searchLink.setAttribute('aria-label','Search the library');
+    const bookLink = make('a','','▤'); bookLink.href='#chapters'; bookLink.setAttribute('aria-label','Open the library');
+    tools.append(searchLink,bookLink); nav.after(tools);
+  }
   const brand = document.querySelector('.brand');
   if (brand) brand.innerHTML = '<a href="#top">The <span>Curious Mind</span></a>';
-
-  const hero = document.querySelector('.hero');
-  if (hero) {
-    hero.innerHTML = `
-      <div class="hero-copy">
-        <div class="eyebrow hero-kicker">An open index · A work in progress</div>
-        <h1>A library of<br><em>things worth understanding.</em></h1>
-        <p class="hero-deck">Notes on literature, language, history, culture and the ideas that shape ordinary life. Collected as I read; revised as I learn.</p>
-        <div class="hero-actions"><a class="hero-link primary" href="#research">Browse the reading room <span>↗</span></a><a class="hero-link secondary" href="#chapters">Browse subjects</a></div>
-      </div>
-      <aside class="hero-side">
-        <div class="hero-side-label">About this collection</div>
-        <p>Not a course, and not a list of things to finish. A record of what catches my attention, what I return to, and where one question leads to another.</p>
-        <div class="hero-side-meta">Reading · Research · Marginalia</div>
-      </aside>`;
-  }
-
   const intro = document.querySelector('.intro');
   if (intro) {
-    const label = intro.querySelector('.meta');
-    const paragraph = intro.querySelector('p');
-    if (label) label.textContent = 'A note on the collection';
-    if (paragraph) paragraph.textContent = 'The aim is to understand more, not to collect more. Some notes will be unfinished; some ideas will change. The useful part is the trail between them.';
+    intro.id='method';
+    const label=intro.querySelector('.meta'); const paragraph=intro.querySelector('p');
+    if(label) label.textContent='About this collection';
+    if(paragraph) paragraph.textContent='This is a working library, not a syllabus. It records what catches my attention, what I am trying to understand, and how my thinking changes as I read.';
+    intro.style.display='grid'; root.appendChild(intro);
   }
-
-  const main = document.querySelector('main');
-  const rabbitBoard = document.getElementById('rabbit-holes');
-  if (!main || !rabbitBoard) return;
-
-  const chapterHead = document.querySelector('#chapters > .section-head');
-  if (chapterHead) {
-    const h2 = chapterHead.querySelector('h2');
-    const p = chapterHead.querySelector('p');
-    const eyebrow = chapterHead.querySelector('.eyebrow');
-    if (eyebrow) eyebrow.textContent = 'The shelves';
-    if (h2) h2.textContent = 'Browse by subject';
-    if (p) p.textContent = 'A loose index, not a syllabus.';
-  }
-  const chapterGrid = document.getElementById('chapterGrid');
-  if (chapterGrid) chapterGrid.classList.add('chapter-index');
-
-  const oldSync = document.getElementById('notionSyncStatus');
-  if (oldSync) oldSync.remove();
-
-  const section = el('section','research-section');
-  section.id = 'research';
-  const listing = el('div','research-listing');
-  const head = el('div','section-head research-heading');
-  const titleBlock = el('div','');
-  titleBlock.append(el('div','eyebrow','The reading room'),el('h2','','Recent research'),el('p','section-subtitle','Sources I have followed, and notes worth returning to.'));
-  const count = el('div','research-count');
-  count.append(el('span','','—'),el('small','','ENTRIES IN THE ARCHIVE'));
-  count.querySelector('span').id='researchCount';
-  head.append(titleBlock,count);
-
-  const tools = el('div','research-tools');
-  const searchLabel = el('label','research-search');
-  searchLabel.append(el('span','','⌕'));
-  const search=el('input','');search.type='search';search.id='researchSearch';search.placeholder='Find a title, idea or subject';search.setAttribute('aria-label','Search research entries');
-  searchLabel.append(search);
-  const topic=el('select','');topic.id='researchTopic';topic.setAttribute('aria-label','Filter by subject');
-  [['','All subjects'],['Literature','Literature'],['Linguistics','Linguistics'],['Indian culture','Indian culture'],['Feminism','Feminism'],['Philosophy','Philosophy'],['Politics','Politics'],['Technology','Technology'],['Medicine','Medicine'],['Economics','Economics'],['Art & culture','Art & culture']].forEach(([value,label])=>{const option=el('option','',label);option.value=value;topic.append(option);});
-  const status=el('select','');status.id='researchStatus';status.setAttribute('aria-label','Filter by status');
-  [['','All stages'],['Inbox','Inbox'],['To process','To process'],['Research drafted','Research drafted'],['Thinking complete','Thinking complete'],['Revisit','Revisit']].forEach(([value,label])=>{const option=el('option','',label);option.value=value;status.append(option);});
-  tools.append(searchLabel,topic,status);
-  const grid=el('div','research-grid');grid.id='researchGrid';
-  const sync=el('div','sync-note','Connecting to the Notion archive…');sync.id='notionSyncStatus';sync.setAttribute('aria-live','polite');
-  listing.append(head,tools,grid,sync);
-  const reader=el('section','reader-view');reader.id='readerView';reader.hidden=true;reader.setAttribute('aria-live','polite');
-  section.append(listing,reader);
-  main.insertBefore(section,main.firstChild);
-
-  let entries=[];
-  const dateLabel = value => {
-    if (!value) return '';
-    const d = new Date(value);
-    return Number.isNaN(d.getTime()) ? value : d.toLocaleDateString(undefined,{year:'numeric',month:'short'});
+  const home = make('section','home-page');
+  const hero = make('section','hero');
+  const copy = make('div','hero-copy');
+  copy.append(make('div','hero-kicker','A PERSONAL LIBRARY'));
+  const h1=make('h1','');
+  h1.append(make('span','title-plain','The'),document.createElement('br'),make('span','title-underline','Curious Mind'));
+  copy.append(h1);
+  copy.append(make('p','hero-deck','A personal library of ideas, questions, readings and research — a space to follow curiosity, connect dots and make sense of the world.'));
+  const actions=make('div','hero-actions');
+  const explore=make('a','hero-link'); explore.href='#chapters'; explore.append(document.createTextNode('Explore the Library'),make('span','arrow','→'));
+  actions.append(explore); copy.append(actions);
+  const art=make('div','hero-art');
+  const artImg=document.createElement('img'); artImg.src='assets/hero-collage.webp'; artImg.alt='A collage of a classical marble bust, antique globe, botanical sketch, landscape postcard and architectural drawing'; artImg.loading='eager';
+  const note=make('div','hero-note','questions\\nbooks\\nideas\\npeople\\nplaces'); art.append(artImg,note);
+  hero.append(copy,art);
+  const topics=make('section','topics-section'); topics.id='topics';
+  const topicsBar=make('div','section-bar'); topicsBar.append(make('h2','','Explore by Topic'),make('span','bar'));
+  const allTopics=make('a','','ALL TOPICS →'); allTopics.href='#chapters'; topicsBar.append(allTopics);
+  const topicItems=[
+    ['Literature','literature','literature'],['History','history','history'],['Politics','politics','politics'],['Society & Culture','society-culture','india'],['Feminism','feminism','feminism'],['Technology','technology','technology'],['Mind & Self','mind-self','philosophy'],['Science','science','technology'],['Places','places','india']
+  ];
+  const topicRow=make('div','topic-row');
+  topicItems.forEach(([label,file,term],index)=>{
+    const a=make('a','topic-link');a.href='#chapters';a.dataset.search=term;
+    const topicArt=make('span','topic-art');topicArt.setAttribute('aria-hidden','true');
+    topicArt.style.backgroundPosition=(index%3*50)+'% '+(Math.floor(index/3)*50)+'%';
+    a.append(topicArt,make('span','',label));
+    a.addEventListener('click',()=>{
+      const input=document.getElementById('search');
+      if(input){input.value=term;input.dispatchEvent(new Event('input',{bubbles:true}));}
+    });
+    topicRow.append(a);
+  });
+  topics.append(topicsBar,topicRow);
+  const recent=make('section','home-recent');recent.id='recently-explored';
+  const study=make('div','study-visual');const studyImg=document.createElement('img');studyImg.src='assets/study-window.webp';studyImg.alt='A sunlit reading nook with books, ivy and a cup of tea';studyImg.loading='lazy';study.append(studyImg);
+  const recentMain=make('div','recent-main');
+  const recentBar=make('div','section-bar');recentBar.append(make('h2','','Recently Explored'),make('span','bar'));
+  const viewAll=make('a','','VIEW ALL →');viewAll.href='#research';recentBar.append(viewAll);
+  const list=make('div','recent-list');list.id='recentList';list.append(make('div','recent-empty','Gathering the latest notes from the reading room…'));
+  recentMain.append(recentBar,list);
+  const quote=make('aside','quote-side');
+  const paper=make('div','quote-paper');paper.append(make('p','','“A mind that is not curious is not alive.”'),make('div','quote-attr','A NOTE TO SELF'));
+  const doodle=document.createElement('img');doodle.className='quote-doodle';doodle.src='assets/architecture-sketch.webp';doodle.alt='A fine-ink architectural sketch';doodle.loading='lazy';
+  quote.append(paper,doodle);
+  recent.append(study,recentMain,quote);
+  home.append(hero,topics,recent);
+  main.parentElement.insertBefore(home,main);
+  main.id='chapters';
+  const head=document.querySelector('#chapters > .section-head');
+  if(head){const eyebrow=head.querySelector('.eyebrow');const title=head.querySelector('h2');const p=head.querySelector('p');if(eyebrow)eyebrow.textContent='THE SHELVES';if(title)title.textContent='Browse the Library';if(p)p.textContent='Subjects to wander through, in no particular order.';}
+  const searchInput=document.getElementById('search');if(searchInput)searchInput.placeholder='Search subjects and ideas…';
+  const research=make('section','research-section');research.id='research';
+  const listing=make('div','research-listing');
+  const researchBar=make('div','section-bar');researchBar.append(make('h2','','The Reading Room'),make('span','bar'));
+  const researchMeta=make('div','research-controls');
+  const researchSearch=document.createElement('input');researchSearch.type='search';researchSearch.id='researchSearch';researchSearch.placeholder='Search notes, ideas and questions…';researchSearch.setAttribute('aria-label','Search research entries');
+  const topicFilter=document.createElement('select');topicFilter.id='researchTopic';topicFilter.setAttribute('aria-label','Filter by topic');
+  [['','All topics'],['Literature','Literature'],['Linguistics','Linguistics'],['Indian culture','Indian culture'],['Feminism','Feminism'],['Philosophy','Philosophy'],['Politics','Politics'],['Technology','Technology'],['Medicine','Medicine'],['Economics','Economics'],['Art & culture','Art & culture']].forEach(([v,l])=>{const o=make('option','',l);o.value=v;topicFilter.append(o);});
+  const statusFilter=document.createElement('select');statusFilter.id='researchStatus';statusFilter.setAttribute('aria-label','Filter by status');
+  [['','All stages'],['Inbox','Inbox'],['To process','To process'],['Research drafted','Research drafted'],['Thinking complete','Thinking complete'],['Revisit','Revisit']].forEach(([v,l])=>{const o=make('option','',l);o.value=v;statusFilter.append(o);});
+  researchMeta.append(researchSearch,topicFilter,statusFilter);
+  const researchGrid=make('div','research-grid');researchGrid.id='researchGrid';
+  const sync=make('div','sync-note','The Notion archive will appear here when its feed is available.');sync.id='notionSyncStatus';sync.setAttribute('aria-live','polite');
+  listing.append(researchBar,researchMeta,researchGrid,sync);
+  const reader=make('section','reader-view');reader.id='readerView';reader.hidden=true;reader.setAttribute('aria-live','polite');
+  research.append(listing,reader);
+  main.insertBefore(research,rabbitBoard);
+  const spritePosition=(entry)=>{
+    const labels=(entry.topics||[]).join(' ').toLowerCase();
+    let index=1;
+    if(labels.includes('feminism')||labels.includes('society')) index=4;
+    else if(labels.includes('technology')||labels.includes('science')) index=5;
+    else if(labels.includes('politics')||labels.includes('economics')) index=2;
+    else if(labels.includes('literature')||labels.includes('art')) index=0;
+    else if(labels.includes('indian')) index=8;
+    return {x:(index%3)*50,y:Math.floor(index/3)*50};
   };
-
-  function render() {
-    const query=search.value.trim().toLowerCase(), selectedTopic=topic.value, selectedStatus=status.value;
-    const matches=entries.filter(entry=>{
-      const text=[entry.title,entry.aiSynthesis,entry.body,entry.openQuestions,entry.myPosition,...(entry.topics||[])].join(' ').toLowerCase();
-      return (!query||text.includes(query))&&(!selectedTopic||(entry.topics||[]).includes(selectedTopic))&&(!selectedStatus||entry.status===selectedStatus);
-    });
-    count.querySelector('span').textContent=String(entries.length).padStart(2,'0');
-    grid.innerHTML='';
-    if(!matches.length){grid.append(el('div','research-empty',entries.length?'No entries match that search. Try another term.':'The reading room is empty for now. Add a source through ChatGPT and it will appear here after the next sync.'));return;}
-    matches.forEach((entry,index)=>{
-      const row=el('button','research-row');row.type='button';
-      row.append(el('span','research-row-number',String(index+1).padStart(2,'0')));
-      const main=el('div','research-row-main');
-      main.append(el('div','research-row-meta',[(entry.topics||[]).slice(0,2).join(' · '),entry.sourceType].filter(Boolean).join(' / ')||'Reading note'));
-      main.append(el('h3','',entry.title||'Untitled entry'));
-      main.append(el('p','',entry.aiSynthesis||entry.body||'Open this note to read more.'));
-      const tail=el('div','research-row-tail');
-      if(entry.status)tail.append(el('span','research-status',entry.status));
-      if(entry.dateAdded)tail.append(el('span','research-row-date',dateLabel(entry.dateAdded)));
-      tail.append(el('span','research-row-open','Read note ↗'));
-      row.append(main,tail);row.addEventListener('click',()=>open(entry));grid.append(row);
+  let entries=[];
+  const shortDate=value=>{if(!value)return '';const d=new Date(value);return Number.isNaN(d.getTime())?value:d.toLocaleDateString(undefined,{month:'short',day:'numeric'});};
+  function renderRecent(){
+    list.innerHTML='';
+    if(!entries.length){list.append(make('div','recent-empty','Your latest readings and research notes will gather here.'));return;}
+    entries.slice().sort((a,b)=>(b.dateAdded||'').localeCompare(a.dateAdded||'')).slice(0,3).forEach(entry=>{
+      const button=make('button','recent-item');button.type='button';
+      const thumb=make('span','recent-thumb');thumb.setAttribute('aria-hidden','true');const pos=spritePosition(entry);thumb.style.backgroundPosition=pos.x+'% '+pos.y+'%';
+      const detail=make('div','recent-item-detail');detail.append(make('div','recent-title',entry.title||'Untitled note'));
+      const tags=[...(entry.topics||[])].slice(0,2);if(entry.sourceType)tags.push(entry.sourceType);
+      detail.append(make('div','recent-meta',tags.join(' · ')||'Curiosity / Research'));
+      button.append(thumb,detail,make('time','recent-date',shortDate(entry.dateAdded)));
+      button.addEventListener('click',()=>openReader(entry));list.append(button);
     });
   }
-
-  function addSection(parent,title,body,extra='') {
-    if(!body)return;
-    const block=el('section','reader-section '+extra);
-    block.append(el('h2','',title),el('p','',body));parent.append(block);
+  function renderResearch(){
+    const q=researchSearch.value.trim().toLowerCase(),t=topicFilter.value,s=statusFilter.value;
+    const filtered=entries.filter(e=>{
+      const haystack=[e.title,e.aiSynthesis,e.body,e.openQuestions,e.myPosition,...(e.topics||[])].join(' ').toLowerCase();
+      return (!q||haystack.includes(q))&&(!t||(e.topics||[]).includes(t))&&(!s||e.status===s);
+    });
+    researchGrid.innerHTML='';
+    if(!filtered.length){researchGrid.append(make('div','research-empty',entries.length?'No notes match that search.':'No research notes yet — add a source through ChatGPT and it will appear here.'));return;}
+    filtered.forEach((e,index)=>{
+      const row=make('button','research-row');row.type='button';row.append(make('span','research-row-number',String(index+1).padStart(2,'0')));
+      const text=make('div','research-row-main');text.append(make('div','research-row-meta',[(e.topics||[]).join(' · '),e.sourceType].filter(Boolean).join(' / ')||'Research note'),make('h3','',e.title||'Untitled note'),make('p','',e.aiSynthesis||e.body||'Open this note to read more.'));
+      const tail=make('div','research-row-tail');if(e.status)tail.append(make('span','research-status',e.status));if(e.dateAdded)tail.append(make('span','research-row-date',shortDate(e.dateAdded)));tail.append(make('span','research-row-open','Read note ↗'));
+      row.append(text,tail);row.addEventListener('click',()=>openReader(e));researchGrid.append(row);
+    });
   }
-
-  function open(entry) {
-    section.classList.add('is-reading');reader.hidden=false;reader.innerHTML='';
-    const top=el('div','reader-top');
-    const back=el('button','reader-back','← All research');
-    back.addEventListener('click',()=>{section.classList.remove('is-reading');reader.hidden=true;reader.innerHTML='';});
-    top.append(back,el('span','reader-number','THE CURIOUS MIND · READING NOTE'));
-
-    const heading=el('div','reader-heading');
-    heading.append(el('div','eyebrow',[(entry.sourceType||'Research note'),entry.status].filter(Boolean).join(' · ')));
-    heading.append(el('h1','',entry.title||'Untitled entry'));
-    if(entry.aiSynthesis)heading.append(el('p','reader-deck',entry.aiSynthesis));
-    const meta=el('div','reader-meta');
-    (entry.topics||[]).forEach(value=>meta.append(el('span','',value)));
-    if(entry.dateAdded)meta.append(el('span','',dateLabel(entry.dateAdded)));
-    heading.append(meta);
-
-    const layout=el('div','reader-layout'),content=el('div','reader-main'),aside=el('aside','reader-aside');
-    addSection(content,'Notes from the source',entry.body);
-    addSection(content,'Questions to consider',entry.openQuestions);
-    if(entry.myPosition){const position=el('section','reader-section reader-position');position.append(el('h2','','My position'),el('p','',entry.myPosition));content.append(position);}
-    if(!entry.body&&!entry.openQuestions&&!entry.myPosition&&!entry.aiSynthesis)addSection(content,'A note in progress','This entry has been captured. Its research notes will appear here as they are added.');
-
-    const source=el('div','reader-aside-block');source.append(el('h3','','Source'));
-    if(entry.sourceUrl){const link=el('a','','Read the original ↗');link.href=entry.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';source.append(link);}else source.append(el('p','','No external source attached.'));
-    const archive=el('div','reader-aside-block');archive.append(el('h3','','Archive'));
-    archive.append(el('p','',entry.status||'Uncategorised'));
-    if(entry.notionUrl){const link=el('a','','Open in Notion ↗');link.href=entry.notionUrl;link.target='_blank';link.rel='noopener noreferrer';archive.append(link);}
-    if(!entry.myPosition){const prompt=el('div','reader-aside-block');prompt.append(el('h3','','Your notes'),el('p','','Your interpretation belongs here. Add it in Notion after thinking through the questions.'));aside.append(prompt);}
-    aside.prepend(archive,source);
-    layout.append(content,aside);
-    const footer=el('div','reader-footer');footer.append(el('span','','A working note · Subject to revision'));
-    const backToIndex=el('a','','Back to the index ↑');backToIndex.href='#research';backToIndex.addEventListener('click',()=>{section.classList.remove('is-reading');reader.hidden=true;reader.innerHTML='';});
-    footer.append(backToIndex);
-    reader.append(top,heading,layout,footer);
-    reader.scrollIntoView({behavior:'smooth',block:'start'});
+  function addReaderSection(parent,title,body,extra=''){
+    if(!body)return;const block=make('section','reader-section '+extra);block.append(make('h2','',title),make('p','',body));parent.append(block);
   }
-
-  search.addEventListener('input',render);topic.addEventListener('change',render);status.addEventListener('change',render);
-  const feedUrl = new URL('data/entries.json',document.baseURI);
-  fetch(feedUrl,{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('Notion feed unavailable');return response.json();}).then(payload=>{
-    entries=payload.entries||[];render();
-    sync.textContent=(payload.count??entries.length)+' entries in the archive · last updated '+new Date(payload.syncedAt).toLocaleString();
-  }).catch(()=>{render();sync.textContent='The Notion archive will appear here when its feed is available.';});
+  function openReader(entry){
+    research.classList.add('reading');reader.hidden=false;reader.innerHTML='';
+    const top=make('div','reader-top');const back=make('button','reader-back','← All notes');back.type='button';back.addEventListener('click',()=>{research.classList.remove('reading');reader.hidden=true;reader.innerHTML='';});top.append(back,make('span','reader-number','THE CURIOUS MIND · READING NOTE'));
+    const heading=make('div','reader-heading');heading.append(make('div','eyebrow',[(entry.sourceType||'Research note'),entry.status].filter(Boolean).join(' · ')),make('h1','',entry.title||'Untitled note'));
+    if(entry.aiSynthesis)heading.append(make('p','reader-deck',entry.aiSynthesis));
+    const metadata=make('div','reader-meta');(entry.topics||[]).forEach(x=>metadata.append(make('span','',x)));if(entry.dateAdded)metadata.append(make('span','',shortDate(entry.dateAdded)));heading.append(metadata);
+    const layout=make('div','reader-layout'),content=make('div','reader-main'),aside=make('aside','reader-aside');
+    addReaderSection(content,'Notes from the source',entry.body);addReaderSection(content,'Questions to consider',entry.openQuestions);
+    if(entry.myPosition){const pos=make('section','reader-section reader-position');pos.append(make('h2','','My position'),make('p','',entry.myPosition));content.append(pos);}
+    if(!entry.body&&!entry.openQuestions&&!entry.myPosition&&!entry.aiSynthesis)addReaderSection(content,'A note in progress','This entry has been captured. Its research notes will appear here as they are added.');
+    const source=make('div','reader-aside-block');source.append(make('h3','','Source'));
+    if(entry.sourceUrl){const a=make('a','','Read the original ↗');a.href=entry.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';source.append(a);}else source.append(make('p','','No external source attached.'));
+    const archive=make('div','reader-aside-block');archive.append(make('h3','','In the archive'),make('p','',entry.status||'Uncategorised'));
+    if(entry.notionUrl){const a=make('a','','Open in Notion ↗');a.href=entry.notionUrl;a.target='_blank';a.rel='noopener noreferrer';archive.append(a);}
+    aside.append(source,archive);layout.append(content,aside);
+    const footer=make('div','reader-footer');footer.append(make('span','','A working note · Subject to revision'));reader.append(top,heading,layout,footer);reader.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  researchSearch.addEventListener('input',renderResearch);topicFilter.addEventListener('change',renderResearch);statusFilter.addEventListener('change',renderResearch);
+  fetch(new URL('data/entries.json',document.baseURI),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Notion feed unavailable');return r.json();}).then(payload=>{
+    entries=payload.entries||[];renderRecent();renderResearch();sync.textContent=(payload.count??entries.length)+' notes from Notion · last synced '+new Date(payload.syncedAt).toLocaleString();
+  }).catch(()=>{renderRecent();renderResearch();sync.textContent='The Notion archive will appear here after the next successful sync.';});
 })();
