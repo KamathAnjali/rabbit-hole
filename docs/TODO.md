@@ -16,6 +16,7 @@ A running backlog for The Curious Mind website. These are follow-up tasks, not b
 - [ ] **Finish the portrait-image enrichment** for the Hollywood & American Pop Culture directory, with consistent image sizing, useful alt text, and source/credit notes where appropriate.
 - [ ] **Improve research filtering.** Make topic filtering robust to the actual shape and spelling of Notion topic values; consider a clear-filters action and an empty-state message.
 - [ ] **Add pagination or progressive loading** if the research archive becomes long, so the reading room remains quick to browse.
+- [ ] **Improve topic content presentation.** Refine the formatting and structure of topic text with clearer headings, sections, spacing, lists, and emphasis; also ensure images render reliably and are placed cleanly within the content.
 - [ ] **Improve the entry reader.** Render headings, lists, links, and other Notion block types with semantic markup instead of flattening everything into plain text.
 - [ ] **Review mobile layouts** for the reading room, chapter index, rabbit-hole board, and entry reader at narrow viewport widths.
 - [ ] **Add accessible interaction states.** Check keyboard navigation, visible focus styles, button labels, heading order, and contrast.
