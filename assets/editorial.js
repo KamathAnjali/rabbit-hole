@@ -93,10 +93,7 @@ row.append(el('span','research-row-number',String(index+1).padStart(2,'0')));
 const main=el('div','research-row-main');
 main.append(el('div','research-row-meta',[(entry.topics||[]).slice(0,2).join(' · '),entry.sourceType].filter(Boolean).join(' / ')||'Reading note'));
 main.append(el('h3','',entry.title||'Untitled entry'));
-const previewSource = (entry.aiSynthesis || entry.body || 'Open this note to read more.').trim();
-const previewText = previewSource.split(/\\n\\s*\\n/)[0].replace(/\\s+/g,' ').trim();
-const preview = previewText.length > 190 ? previewText.slice(0,187).trimEnd() + '…' : previewText;
-main.append(el('p','',preview));
+main.append(el('p','',entry.aiSynthesis||entry.body||'Open this note to read more.'));
 const tail=el('div','research-row-tail');
 if(entry.status)tail.append(el('span','research-status',entry.status));
 if(entry.dateAdded)tail.append(el('span','research-row-date',dateLabel(entry.dateAdded)));
@@ -124,24 +121,6 @@ const meta=el('div','reader-meta');
 if(entry.dateAdded)meta.append(el('span','',dateLabel(entry.dateAdded)));
 heading.append(meta);
 const layout=el('div','reader-layout'),content=el('div','reader-main'),aside=el('aside','reader-aside');
-// Render cached Notion image blocks as actual photographs, with captions.
-if (Array.isArray(entry.images) && entry.images.length) {
-  const gallery = el('div','reader-image-gallery');
-  entry.images.forEach((item,index) => {
-    if (!item || !item.src) return;
-    const figure = el('figure','reader-image-figure');
-    const image = document.createElement('img');
-    image.src = new URL(item.src.replace(/^\\//,''), document.baseURI).href;
-    image.alt = item.caption || (entry.title + ' image ' + (index + 1));
-    image.loading = 'lazy';
-    image.decoding = 'async';
-    image.onerror = () => { figure.classList.add('image-unavailable'); image.remove(); };
-    figure.append(image);
-    if (item.caption) figure.append(el('figcaption','',item.caption));
-    gallery.append(figure);
-  });
-  if (gallery.children.length) content.append(gallery);
-}
 addSection(content,'Notes from the source',entry.body);
 addSection(content,'Questions to consider',entry.openQuestions);
 if(entry.myPosition){const position=el('section','reader-section reader-position');position.append(el('h2','','My position'),el('p','',entry.myPosition));content.append(position);}
@@ -198,11 +177,7 @@ sync.textContent=(payload.count??entries.length)+' entries in the archive · las
   visual.className = 'hero-photo-frame';
   const img = document.createElement('img');
   img.className = 'hero-photo';
-  img.src = new URL('./assets/hero-collage.svg', document.baseURI).href;
-  img.onerror = () => {
-    img.onerror = null;
-    img.src = new URL('./assets/hero-collage.webp', document.baseURI).href;
-  };
+  img.src = 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1400&q=85';
   img.alt = 'A warmly lit library lined with bookshelves';
   img.loading = 'eager';
   img.decoding = 'async';
