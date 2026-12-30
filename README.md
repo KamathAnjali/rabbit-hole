@@ -1,23 +1,46 @@
 # The Curious Mind — Notion sync
 
-A static GitHub Pages site that refreshes from the Notion **The Curious Mind — Reading & Research** data source every hour and on every push/manual run. This site is hosted from `KamathAnjali/rabbit-hole`.
+A static GitHub Pages site that refreshes from two Notion data sources every hour and on every push/manual run:
 
-## What is public
+- **Rabbit Hole chapters** — chapter pages and their body content.
+- **The Curious Mind — Reading & Research** — research entries and their metadata.
 
-This implementation publishes **every row** in the configured Notion data source, including title, topics, source type, status, date added, source URL, AI synthesis, open questions, My position, and page body. Anyone who can access the public website can read this material. Do not put passwords, private journal entries, sensitive personal information, or anything you do not want public in this database.
+Notion is the source of truth for content that is synced. The website remains static and is deployed with GitHub Pages.
 
-## Required GitHub repository secrets
+## Publishing control
 
-- `NOTION_TOKEN`: API token from the Notion internal connection `Curious Mind Website Sync`.
-- `NOTION_DATA_SOURCE_ID`: `43f6ccd4-ca21-818b-8fb4-000becd37dc4`.
+Both Notion databases have a **Published** checkbox. Only pages with this checkbox enabled are included in the generated public feeds. Unchecked pages are skipped. New pages default to unpublished.
 
-The Notion connection must have read-content access to **The Curious Mind — Reading & Research**. Never commit the token or put it in browser JavaScript.
+Published chapter pages update a matching hand-curated chapter or add a new chapter card. Published research pages appear in the research area. Existing hand-curated website content remains available as starter content.
 
-## Finish setup
+## Public-data boundary
 
-1. In GitHub: Settings → Secrets and variables → Actions → New repository secret. Add `NOTION_TOKEN` and `NOTION_DATA_SOURCE_ID`.
-2. In GitHub: Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+Anything marked Published is copied into the public GitHub Pages artifact and can be read by anyone. Do not publish passwords, private journal entries, sensitive personal information, or anything you do not want public. Unchecking Published removes that page from the next generated feed; the next successful deployment updates the site.
+
+## GitHub Actions secret
+
+Create one repository secret:
+
+- `NOTION_TOKEN`: API token for the Notion internal connection. It must have read-content access to both databases.
+
+The two data-source IDs are configured in `.github/workflows/notion-sync.yml`:
+
+- Chapters: `4136ccd4-ca21-80d9-af40-000b3bef6017`
+- Research: `43f6ccd4-ca21-818b-8fb4-000becd37dc4`
+
+Never commit the token or put it in browser JavaScript.
+
+## Run and verify
+
+1. In GitHub, open Settings → Secrets and variables → Actions and add `NOTION_TOKEN`.
+2. Confirm GitHub Pages is configured to deploy using **GitHub Actions**.
 3. Open Actions → **Sync Notion entries and publish site** → Run workflow.
-4. GitHub Pages will show the public site URL under Settings → Pages.
+4. Check the workflow log for the published chapter and research-entry counts.
+5. The workflow also runs hourly at 17 minutes past the hour.
 
-The workflow also runs hourly. It does not write back to Notion.
+Generated files:
+
+- `data/chapters.json`
+- `data/entries.json`
+
+The workflow is read-only with respect to Notion: it never edits Notion pages or toggles their Published checkboxes.
