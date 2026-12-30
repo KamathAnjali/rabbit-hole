@@ -11,6 +11,8 @@ A running backlog for The Curious Mind website. These are follow-up tasks, not b
 
 ## UX and content
 
+
+- [ ] **Make topic content collapsible/on-demand.** Do not show all topic text upfront in the page; show a concise topic preview and reveal the full description/content only when the user clicks or opens that topic. Keep the initial page uncluttered and easy to scan.
 - [ ] **Finish the portrait-image enrichment** for the Hollywood & American Pop Culture directory, with consistent image sizing, useful alt text, and source/credit notes where appropriate.
 - [ ] **Improve research filtering.** Make topic filtering robust to the actual shape and spelling of Notion topic values; consider a clear-filters action and an empty-state message.
 - [ ] **Add pagination or progressive loading** if the research archive becomes long, so the reading room remains quick to browse.
