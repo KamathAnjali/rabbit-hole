@@ -135,7 +135,7 @@ for (const stub of pageStubs) {
   // Retrieve each page to obtain the complete property values.
   const page = await notion('/pages/' + stub.id);
   const properties = page.properties ?? {};
-  const title = propText(properties.Title) || 'Untitled entry';
+  const title = propText(properties.Title) || propText(properties.Name) || 'Untitled entry';
   const body = await getBlockText(page.id);
 
   entries.push({
