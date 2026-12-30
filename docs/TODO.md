@@ -4,8 +4,8 @@ A running backlog for The Curious Mind website. These are follow-up tasks, not b
 
 ## High priority — correctness and reliability
 
-- [ ] **Fix the Notion data-source ID mismatch.** `README.md` documents one ID, while `.github/workflows/notion-sync.yml` currently passes a different hard-coded ID to the sync script. Choose one source of truth and make the workflow use the documented `NOTION_DATA_SOURCE_ID` repository secret (or update the documentation if the other ID is the intended one).
-- [ ] **Verify the Notion sync end to end.** Run the GitHub Actions workflow manually and confirm that it fetches all pages, writes `data/entries.json`, and deploys the expected entry count.
+- [x] **Fix the Notion data-source ID mismatch.** The workflow now explicitly configures both the chapter and research data-source IDs.
+- [ ] **Verify the Notion sync end to end.** Run the GitHub Actions workflow manually and confirm that it fetches published pages from both sources, writes both JSON feeds, and deploys the expected entry counts.
 - [ ] **Add a clear failure signal for sync/deploy.** Make it easy to tell whether the latest scheduled sync succeeded, and avoid silently presenting an old feed as current.
 - [ ] **Review public-data boundaries.** The site publishes the synced Notion entries and their page content. Decide which Notion statuses or properties should be public, and consider an explicit publish/visibility property so private drafts never appear on the public site.
 
@@ -25,7 +25,7 @@ A running backlog for The Curious Mind website. These are follow-up tasks, not b
 ## Maintenance and developer experience
 
 - [ ] **Document local development.** Add prerequisites and commands for running the site and the Notion sync script locally, including how to preview generated `data/entries.json` without exposing secrets.
-- [ ] **Add validation for the sync output.** Check required fields and JSON shape before deployment; report malformed or unexpectedly empty results.
+- [x] **Add validation for the sync output.** The workflow checks script syntax and validates both generated JSON feed shapes before deployment.
 - [ ] **Add automated checks.** Validate JavaScript syntax and the generated feed in GitHub Actions before publishing.
 - [ ] **Review dependency/action versions** periodically and update pinned GitHub Actions versions deliberately.
 - [ ] **Remove or consolidate legacy styling and scripts** once the current editorial layout is stable; document which file owns each part of the page.
@@ -33,6 +33,6 @@ A running backlog for The Curious Mind website. These are follow-up tasks, not b
 
 ## Backlog notes
 
-- Keep Notion as the source of truth for synced research entries.
+- Keep Notion as the source of truth for synced chapter and research content.
 - Keep the website static and suitable for GitHub Pages unless there is a concrete reason to introduce a backend.
 - Do not commit API tokens, private notes, or other secrets.
