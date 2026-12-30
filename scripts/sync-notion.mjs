@@ -102,15 +102,19 @@ async function getPublishedPages(dataSourceId, titleProperty) {
     console.log('First row Published property: ' + JSON.stringify(stubs[0].properties?.Published));
   }
   const published = [];
-  for (const page of stubs) {
-    const properties = page.properties ?? {};
+  for (const stub of stubs) {
+    // Data-source query results may omit non-title properties. Retrieve the full page
+    // before evaluating Published; otherwise a published row looks like an unpublished one.
+    const page = await notion('/pages/' + stub.id);
+    const properties = page.properties ?? stub.properties ?? {};
+    const title = propText(properties[titleProperty]) || propText(stub.properties?.[titleProperty]) || 'Untitled';
     if (!isPublished(properties)) {
-      console.log('Skipping ' + (propText(properties[titleProperty]) || page.id) + '; Published=' + JSON.stringify(properties.Published));
+      console.log('Skipping ' + title + '; Published=' + JSON.stringify(properties.Published));
       continue;
     }
     published.push({
       id: page.id,
-      title: propText(properties[titleProperty]) || 'Untitled',
+      title,
       body: await getBlockText(page.id),
       notionUrl: 'https://www.notion.so/' + page.id.replaceAll('-', ''),
       properties
