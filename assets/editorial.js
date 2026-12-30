@@ -151,7 +151,8 @@ const font = document.createElement('link');
 font.rel = 'stylesheet';
 font.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=IBM+Plex+Mono&family=Manrope:wght@400;600&display=swap';
 document.head.append(font);
-const pic = n => `url("https://commons.wikimedia.org/wiki/Special:FilePath/Duke_Humfrey's_Library_Interior_${n},_Bodleian_Library,_Oxford,_UK_-_Diliff.jpg?width=1600")`;
+const pics = {6: 'https://upload.wikimedia.org/wikipedia/commons/e/e1/Duke_Humfrey%27s_Library_Interior_6%2C_Bodleian_Library%2C_Oxford%2C_UK_-_Diliff.jpg', 3: 'https://upload.wikimedia.org/wikipedia/commons/5/5f/Duke_Humfrey%27s_Library_Interior_3%2C_Bodleian_Library%2C_Oxford%2C_UK_-_Diliff.jpg'};
+const pic = n => `url("${pics[n]}")`;
 const photo = (n, cls) => {
 const d = document.createElement('div');
 d.className = 'photo ' + cls;
