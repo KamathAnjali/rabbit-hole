@@ -67,8 +67,7 @@ const topic=el('select','');topic.id='researchTopic';topic.setAttribute('aria-la
 const status=el('select','');status.id='researchStatus';status.setAttribute('aria-label','Filter by status');
 [['','All stages'],['Inbox','Inbox'],['To process','To process'],['Research drafted','Research drafted'],['Thinking complete','Thinking complete'],['Revisit','Revisit']].forEach(([value,label])=>{const option=el('option','',label);option.value=value;status.append(option);});
 tools.append(searchLabel,topic,status);
-const grid=el('div','research-grid');grid.id='researchGrid';
-const sync=el('div','sync-note','Connecting to the Notion archive…');sync.id='notionSyncStatus';sync.setAttribute('aria-live','polite');
+const grid=el('div','research-grid');grid.id='researchGrid';const sync=el('div','sync-note','Connecting to the Notion archive…');sync.id='notionSyncStatus';sync.setAttribute('aria-live','polite');
 listing.append(head,tools,grid,sync);
 const reader=el('section','reader-view');reader.id='readerView';reader.hidden=true;reader.setAttribute('aria-live','polite');
 section.append(listing,reader);
@@ -137,8 +136,7 @@ layout.append(content,aside);
 const footer=el('div','reader-footer');footer.append(el('span','','A working note · Subject to revision'));
 const backToIndex=el('a','','Back to the index ↑');backToIndex.href='#research';backToIndex.addEventListener('click',()=>{section.classList.remove('is-reading');reader.hidden=true;reader.innerHTML='';});
 footer.append(backToIndex);
-reader.append(top,heading,layout,footer);
-reader.scrollIntoView({behavior:'smooth',block:'start'});
+reader.append(top,heading,layout,footer);reader.scrollIntoView({behavior:'smooth',block:'start'});
 }
 search.addEventListener('input',render);topic.addEventListener('change',render);status.addEventListener('change',render);
 const feedUrl = new URL('data/entries.json',document.baseURI);
