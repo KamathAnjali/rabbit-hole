@@ -166,9 +166,24 @@ async function cacheImages(images, pageId) {
   for (let index = 0; index < images.length; index++) {
     const image = images[index];
     try {
-      const response = await fetch(image.url, { redirect: 'follow' });
-      if (!response.ok) {
-        console.warn('Skipping image download (' + response.status + '): ' + image.url);
+      // Wikimedia and other image hosts throttle anonymous bursts. Identify
+      // the site cache client and retry rate-limited responses with backoff.
+      let response;
+      for (let attempt = 0; attempt < 4; attempt++) {
+        response = await fetch(image.url, {
+          redirect: 'follow',
+          headers: {
+            'User-Agent': 'TheCuriousMind/1.0 (public reading-room image cache)',
+            'Accept': 'image/avif,image/webp,image/png,image/jpeg,image/svg+xml,*/*;q=0.8'
+          }
+        });
+        if (response.status !== 429 && response.status < 500) break;
+        const retryAfter = Number(response.headers.get('retry-after'));
+        const delay = retryAfter > 0 ? retryAfter * 1000 : 1500 * (attempt + 1);
+        await new Promise(resolve => setTimeout(resolve, delay));
+      }
+      if (!response || !response.ok) {
+        console.warn('Skipping image download (' + (response?.status ?? 'no response') + '): ' + image.url);
         continue;
       }
       const contentType = (response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
