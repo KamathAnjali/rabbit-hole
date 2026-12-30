@@ -29,7 +29,7 @@ jobs:
       - name: Sync all Notion database entries
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          NOTION_DATA_SOURCE_ID: ${{ secrets.NOTION_DATA_SOURCE_ID }}
+          NOTION_DATA_SOURCE_ID: 4136ccd4-ca21-80d9-af40-000b3bef6017
         run: node scripts/sync-notion.mjs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
