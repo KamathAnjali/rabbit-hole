@@ -44,8 +44,21 @@ async function notion(path, options = {}, attempt = 0) {
   return payload;
 }
 
-const richText = (items = []) =>
-  items.map(item => item.plain_text ?? item.text?.content ?? '').join('');
+// Notion rich-text fields are arrays, but some block/property shapes expose
+// a single object or null. Normalize all supported forms before reading.
+const richText = (items = []) => {
+  if (typeof items === 'string') return items;
+  if (!Array.isArray(items)) {
+    if (items && typeof items === 'object') {
+      return items.plain_text ?? items.text?.content ?? '';
+    }
+    return '';
+  }
+  return items.map(item => {
+    if (typeof item === 'string') return item;
+    return item?.plain_text ?? item?.text?.content ?? '';
+  }).join('');
+};
 
 const propText = (property) => {
   if (!property) return '';
@@ -54,7 +67,7 @@ const propText = (property) => {
   }
   if (property.type === 'select') return property.select?.name ?? '';
   if (property.type === 'multi_select') {
-    return (property.multi_select ?? []).map(item => item.name);
+    return (property.multi_select ?? []).map(item => item.name).join(', ');
   }
   if (property.type === 'url') return property.url ?? '';
   if (property.type === 'date') return property.date?.start ?? '';
@@ -73,7 +86,7 @@ async function getAllPages() {
         ...(cursor ? { start_cursor: cursor } : {})
       })
     });
-    pages.push(...result.results);
+    pages.push(...(Array.isArray(result.results) ? result.results : []));
     cursor = result.has_more ? result.next_cursor : undefined;
   } while (cursor);
 
@@ -92,7 +105,7 @@ async function getBlockText(blockId) {
       '/blocks/' + blockId + '/children?page_size=100' + query
     );
 
-    for (const block of result.results) {
+    for (const block of result.results ?? []) {
       const type = block.type;
       const value = block[type] ?? {};
       const content = richText(value.rich_text ?? value.title ?? []);
