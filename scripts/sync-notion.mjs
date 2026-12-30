@@ -96,10 +96,18 @@ async function getBlockText(blockId) {
 }
 async function getPublishedPages(dataSourceId, titleProperty) {
   const stubs = await getAllPages(dataSourceId);
+  console.log('Data source ' + dataSourceId + ': received ' + stubs.length + ' page rows.');
+  if (stubs[0]) {
+    console.log('First row property keys: ' + Object.keys(stubs[0].properties ?? {}).join(', '));
+    console.log('First row Published property: ' + JSON.stringify(stubs[0].properties?.Published));
+  }
   const published = [];
   for (const page of stubs) {
     const properties = page.properties ?? {};
-    if (!isPublished(properties)) continue;
+    if (!isPublished(properties)) {
+      console.log('Skipping ' + (propText(properties[titleProperty]) || page.id) + '; Published=' + JSON.stringify(properties.Published));
+      continue;
+    }
     published.push({
       id: page.id,
       title: propText(properties[titleProperty]) || 'Untitled',
