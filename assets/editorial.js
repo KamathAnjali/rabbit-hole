@@ -145,65 +145,42 @@ entries=payload.entries||[];render();
 sync.textContent=(payload.count??entries.length)+' entries in the archive · last updated '+new Date(payload.syncedAt).toLocaleString();
 }).catch(()=>{render();sync.textContent='The Notion archive will appear here when its feed is available.';});
 })();
-/* Sidebar + split hero layout */
+
+/* Reliable hero image: build the markup with DOM nodes (no fragile HTML strings). */
 (() => {
-const font = document.createElement('link');
-font.rel = 'stylesheet';
-font.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=IBM+Plex+Mono&family=Manrope:wght@400;600&display=swap';
-document.head.append(font);
-const pics = {6: 'https://upload.wikimedia.org/wikipedia/commons/e/e1/Duke_Humfrey%27s_Library_Interior_6%2C_Bodleian_Library%2C_Oxford%2C_UK_-_Diliff.jpg', 3: 'https://upload.wikimedia.org/wikipedia/commons/5/5f/Duke_Humfrey%27s_Library_Interior_3%2C_Bodleian_Library%2C_Oxford%2C_UK_-_Diliff.jpg'};
-const pic = n => `url("${pics[n]}")`;
-const photo = (n, cls) => {
-const d = document.createElement('div');
-d.className = 'photo ' + cls;
-d.style.backgroundImage = pic(n);
-d.innerHTML = 'Duke Humfrey’s Library. Photo: David Iliff, CC BY-SA 3.0';
-return d;
-};
-document.querySelector('header .top')?.insertAdjacentHTML('beforeend', 'Add a note ↗
-A personal archive
-Always in progress
-');
-const hero = document.querySelector('.hero');
-if (hero) {
-hero.innerHTML = '
-A personal reading archive
-Read widely.
-Stay curious.Make connections.
-Notes on literature, language, history, culture and the ideas that shape ordinary life.
-Enter the reading room ↗Browse subjects
-';
-const first = photo(6, '');
-first.insertAdjacentHTML('beforeend', '
-❦
-Stay
-critical.
-');
-hero.append(first);
-const band = photo(3, 'band');
-band.insertAdjacentHTML('beforeend', '
-“Curiosity is a practice, not a destination.”
-');
-hero.after(band);
-}
-const links = [...document.querySelectorAll('header nav a')];
-if ('IntersectionObserver' in window) {
-const spy = new IntersectionObserver(list => list.forEach(e => {
-if (!e.isIntersecting) return;
-links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
-}), {rootMargin: '-30% 0px -60% 0px'});
-const rise = new IntersectionObserver(list => list.forEach(e => {
-if (e.isIntersecting) { e.target.classList.add('seen-in'); rise.unobserve(e.target); }
-}));
-links.forEach(a => { const t = document.querySelector(a.hash); if (t) spy.observe(t); });
-document.querySelectorAll('.section-head,.quote,.intro').forEach(n => rise.observe(n));
-}
-for (let i = 0; i < 18; i++) {
-const f = document.createElement('span');
-f.className = 'flake';
-f.textContent = i % 3 ? '•' : '❄';
-f.setAttribute('aria-hidden', 'true');
-f.style.cssText = `left:${(i * 53) % 100}%;animation-duration:${12 + i % 6 * 3}s;animation-delay:-${i * 1.7}s`;
-document.body.append(f);
-}
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
+  const copy = document.createElement('div');
+  copy.className = 'hero-copy';
+  const kicker = document.createElement('div');
+  kicker.className = 'hero-kicker';
+  kicker.textContent = 'An open index · A work in progress';
+  const heading = document.createElement('h1');
+  heading.innerHTML = 'A library of<br><em>things worth understanding.</em>';
+  const deck = document.createElement('p');
+  deck.className = 'hero-deck';
+  deck.textContent = 'Notes on literature, language, history, culture and the ideas that shape ordinary life. Collected as I read; revised as I learn.';
+  const actions = document.createElement('div');
+  actions.className = 'hero-actions';
+  const primary = document.createElement('a');
+  primary.className = 'hero-link primary';
+  primary.href = '#research';
+  primary.textContent = 'Browse the reading room ↗';
+  const secondary = document.createElement('a');
+  secondary.className = 'hero-link secondary';
+  secondary.href = '#chapters';
+  secondary.textContent = 'Browse subjects';
+  actions.append(primary, secondary);
+  copy.append(kicker, heading, deck, actions);
+
+  const visual = document.createElement('div');
+  visual.className = 'hero-photo-frame';
+  const img = document.createElement('img');
+  img.className = 'hero-photo';
+  img.src = 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1400&q=85';
+  img.alt = 'A warmly lit library lined with bookshelves';
+  img.loading = 'eager';
+  img.decoding = 'async';
+  visual.append(img);
+  hero.replaceChildren(copy, visual);
 })();
