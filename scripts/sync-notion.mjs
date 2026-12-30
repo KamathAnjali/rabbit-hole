@@ -51,7 +51,11 @@ const propText = property => {
   if (property.type === 'date') return property.date?.start ?? '';
   return '';
 };
-const isPublished = properties => properties?.Published?.type === 'checkbox' && properties.Published.checkbox === true;
+const isPublished = properties => {
+  const value = properties?.Published;
+  // Notion API versions and connector row responses represent checkbox values differently.
+  return value === true || value?.checkbox === true || value?.value === true || value === '__YES__';
+};
 
 async function getAllPages(dataSourceId) {
   const pages = [];
@@ -93,8 +97,7 @@ async function getBlockText(blockId) {
 async function getPublishedPages(dataSourceId, titleProperty) {
   const stubs = await getAllPages(dataSourceId);
   const published = [];
-  for (const stub of stubs) {
-    const page = await notion('/pages/' + stub.id);
+  for (const page of stubs) {
     const properties = page.properties ?? {};
     if (!isPublished(properties)) continue;
     published.push({
