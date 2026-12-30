@@ -8,7 +8,7 @@ return node;
 const header = document.querySelector('header');
 if (header) header.id = 'top';
 const nav = document.querySelector('header nav');
-if (nav) nav.innerHTML = 'Reading roomSubjectsSide notesCommonplace';
+if (nav) nav.innerHTML = '<a href="#research">Reading room</a><a href="#chapters">Subjects</a><a href="#rabbit-holes">Side notes</a><a href="#add">Commonplace</a>';
 const brand = document.querySelector('.brand');
 if (brand) brand.innerHTML = 'The Curious Mind';
 const hero = document.querySelector('.hero');
