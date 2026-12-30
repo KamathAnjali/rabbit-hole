@@ -159,6 +159,48 @@ async function getBlockContent(blockId) {
   };
 }
 
+async function cacheImages(images, pageId) {
+  const cached = [];
+  await fs.mkdir('assets/notion-images', { recursive: true });
+
+  for (let index = 0; index < images.length; index++) {
+    const image = images[index];
+    try {
+      const response = await fetch(image.url, { redirect: 'follow' });
+      if (!response.ok) {
+        console.warn('Skipping image download (' + response.status + '): ' + image.url);
+        continue;
+      }
+      const contentType = (response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+      if (!contentType.startsWith('image/')) {
+        console.warn('Skipping non-image content: ' + image.url);
+        continue;
+      }
+      const buffer = Buffer.from(await response.arrayBuffer());
+      if (!buffer.length || buffer.length > 5 * 1024 * 1024) {
+        console.warn('Skipping empty or oversized image: ' + image.url);
+        continue;
+      }
+      const ext = contentType === 'image/jpeg' ? 'jpg'
+        : contentType === 'image/svg+xml' ? 'svg'
+        : contentType === 'image/webp' ? 'webp'
+        : contentType === 'image/gif' ? 'gif'
+        : contentType === 'image/png' ? 'png' : 'img';
+      const safePage = pageId.replaceAll('-', '').slice(0, 12);
+      const filename = safePage + '-' + String(index + 1).padStart(2, '0') + '.' + ext;
+      await fs.writeFile('assets/notion-images/' + filename, buffer);
+      cached.push({
+        src: 'assets/notion-images/' + filename,
+        caption: image.caption || '',
+        blockId: image.blockId
+      });
+    } catch (error) {
+      console.warn('Could not cache image ' + image.url + ': ' + error.message);
+    }
+  }
+  return cached;
+}
+
 const pageStubs = await getAllPages();
 const entries = [];
 
@@ -170,6 +212,7 @@ for (const stub of pageStubs) {
   const title = propText(properties.Title) || propText(properties.Name) || 'Untitled entry';
   const pageContent = await getBlockContent(page.id);
   const body = pageContent.text;
+  const images = await cacheImages(pageContent.images, page.id);
 
   entries.push({
     id: page.id,
@@ -184,7 +227,7 @@ for (const stub of pageStubs) {
     openQuestions: propText(properties['Open questions']),
     myPosition: propText(properties['My position']),
     body,
-    images: pageContent.images
+    images
   });
 }
 
