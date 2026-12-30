@@ -26,11 +26,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Sync all Notion database entries
+      - name: Sync published Notion content
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          NOTION_DATA_SOURCE_ID: 4136ccd4-ca21-80d9-af40-000b3bef6017
+          NOTION_CHAPTER_DATA_SOURCE_ID: 4136ccd4-ca21-80d9-af40-000b3bef6017
+          NOTION_RESEARCH_DATA_SOURCE_ID: 43f6ccd4-ca21-818b-8fb4-000becd37dc4
         run: node scripts/sync-notion.mjs
+      - name: Validate generated feeds
+        run: |
+          node --check scripts/sync-notion.mjs
+          node -e "for (const f of ['data/chapters.json','data/entries.json']) { const d=JSON.parse(require('fs').readFileSync(f,'utf8')); if (!Array.isArray(d.items ?? d.entries)) throw new Error('Invalid feed: '+f); console.log(f+': '+(d.count ?? d.entries.length)+' published items'); }"
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
