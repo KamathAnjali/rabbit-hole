@@ -93,9 +93,8 @@ async function getAllPages() {
   return pages;
 }
 
-async function getBlockContent(blockId) {
+async function getBlockText(blockId) {
   const lines = [];
-  const images = [];
   let cursor;
 
   do {
@@ -109,111 +108,36 @@ async function getBlockContent(blockId) {
     for (const block of result.results ?? []) {
       const type = block.type;
       const value = block[type] ?? {};
-
-      // Preserve image blocks as real image records instead of silently
-      // dropping them and leaving only their neighbouring source captions.
-      if (type === 'image') {
-        const url = value.external?.url || value.file?.url || value.url;
-        if (url) {
-          images.push({
-            url,
-            caption: richText(value.caption ?? []),
-            blockId: block.id
-          });
-        }
-      }
-
-      const blockText = richText(value.rich_text ?? value.title ?? []);
+      const content = richText(value.rich_text ?? value.title ?? []);
 
       if (type === 'heading_1' || type === 'heading_2' || type === 'heading_3') {
-        lines.push('\\n' + blockText + '\\n');
+        lines.push('\n' + content + '\n');
       } else if (type === 'bulleted_list_item') {
-        lines.push('• ' + blockText);
+        lines.push('• ' + content);
       } else if (type === 'numbered_list_item') {
-        lines.push('– ' + blockText);
+        lines.push('– ' + content);
       } else if (type === 'to_do') {
-        lines.push((value.checked ? '☑ ' : '□ ') + blockText);
+        lines.push((value.checked ? '☑ ' : '□ ') + content);
       } else if (type === 'quote' || type === 'callout' || type === 'code') {
-        lines.push(blockText);
+        lines.push(content);
       } else if (type === 'divider') {
         lines.push('────────');
-      } else if (blockText) {
-        lines.push(blockText);
+      } else if (content) {
+        lines.push(content);
       }
 
       if (block.has_children) {
-        const nested = await getBlockContent(block.id);
-        if (nested.text) {
-          lines.push(nested.text.split('\\n').map(line => '  ' + line).join('\\n'));
+        const nested = await getBlockText(block.id);
+        if (nested) {
+          lines.push(nested.split('\n').map(line => '  ' + line).join('\n'));
         }
-        images.push(...nested.images);
       }
     }
 
     cursor = result.has_more ? result.next_cursor : undefined;
   } while (cursor);
 
-  return {
-    text: lines.join('\\n').replace(/\\n{3,}/g, '\\n\\n').trim(),
-    images
-  };
-}
-
-async function cacheImages(images, pageId) {
-  const cached = [];
-  await fs.mkdir('assets/notion-images', { recursive: true });
-
-  for (let index = 0; index < images.length; index++) {
-    const image = images[index];
-    try {
-      // Wikimedia and other image hosts throttle anonymous bursts. Identify
-      // the site cache client and retry rate-limited responses with backoff.
-      let response;
-      for (let attempt = 0; attempt < 4; attempt++) {
-        response = await fetch(image.url, {
-          redirect: 'follow',
-          headers: {
-            'User-Agent': 'TheCuriousMind/1.0 (public reading-room image cache)',
-            'Accept': 'image/avif,image/webp,image/png,image/jpeg,image/svg+xml,*/*;q=0.8'
-          }
-        });
-        if (response.status !== 429 && response.status < 500) break;
-        const retryAfter = Number(response.headers.get('retry-after'));
-        const delay = retryAfter > 0 ? retryAfter * 1000 : 1500 * (attempt + 1);
-        await new Promise(resolve => setTimeout(resolve, delay));
-      }
-      if (!response || !response.ok) {
-        console.warn('Skipping image download (' + (response?.status ?? 'no response') + '): ' + image.url);
-        continue;
-      }
-      const contentType = (response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
-      if (!contentType.startsWith('image/')) {
-        console.warn('Skipping non-image content: ' + image.url);
-        continue;
-      }
-      const buffer = Buffer.from(await response.arrayBuffer());
-      if (!buffer.length || buffer.length > 5 * 1024 * 1024) {
-        console.warn('Skipping empty or oversized image: ' + image.url);
-        continue;
-      }
-      const ext = contentType === 'image/jpeg' ? 'jpg'
-        : contentType === 'image/svg+xml' ? 'svg'
-        : contentType === 'image/webp' ? 'webp'
-        : contentType === 'image/gif' ? 'gif'
-        : contentType === 'image/png' ? 'png' : 'img';
-      const safePage = pageId.replaceAll('-', '').slice(0, 12);
-      const filename = safePage + '-' + String(index + 1).padStart(2, '0') + '.' + ext;
-      await fs.writeFile('assets/notion-images/' + filename, buffer);
-      cached.push({
-        src: 'assets/notion-images/' + filename,
-        caption: image.caption || '',
-        blockId: image.blockId
-      });
-    } catch (error) {
-      console.warn('Could not cache image ' + image.url + ': ' + error.message);
-    }
-  }
-  return cached;
+  return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 
 const pageStubs = await getAllPages();
@@ -225,9 +149,7 @@ for (const stub of pageStubs) {
   const page = await notion('/pages/' + stub.id);
   const properties = page.properties ?? {};
   const title = propText(properties.Title) || propText(properties.Name) || 'Untitled entry';
-  const pageContent = await getBlockContent(page.id);
-  const body = pageContent.text;
-  const images = await cacheImages(pageContent.images, page.id);
+  const body = await getBlockText(page.id);
 
   entries.push({
     id: page.id,
@@ -241,8 +163,7 @@ for (const stub of pageStubs) {
     aiSynthesis: propText(properties['AI synthesis']),
     openQuestions: propText(properties['Open questions']),
     myPosition: propText(properties['My position']),
-    body,
-    images
+    body
   });
 }
 
