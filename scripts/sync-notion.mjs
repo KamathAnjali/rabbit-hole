@@ -93,8 +93,9 @@ async function getAllPages() {
   return pages;
 }
 
-async function getBlockText(blockId) {
+async function getBlockContent(blockId) {
   const lines = [];
+  const images = [];
   let cursor;
 
   do {
@@ -108,36 +109,54 @@ async function getBlockText(blockId) {
     for (const block of result.results ?? []) {
       const type = block.type;
       const value = block[type] ?? {};
-      const content = richText(value.rich_text ?? value.title ?? []);
+
+      // Preserve image blocks as real image records instead of silently
+      // dropping them and leaving only their neighbouring source captions.
+      if (type === 'image') {
+        const url = value.external?.url || value.file?.url || value.url;
+        if (url) {
+          images.push({
+            url,
+            caption: richText(value.caption ?? []),
+            blockId: block.id
+          });
+        }
+      }
+
+      const blockText = richText(value.rich_text ?? value.title ?? []);
 
       if (type === 'heading_1' || type === 'heading_2' || type === 'heading_3') {
-        lines.push('\n' + content + '\n');
+        lines.push('\\n' + blockText + '\\n');
       } else if (type === 'bulleted_list_item') {
-        lines.push('• ' + content);
+        lines.push('• ' + blockText);
       } else if (type === 'numbered_list_item') {
-        lines.push('– ' + content);
+        lines.push('– ' + blockText);
       } else if (type === 'to_do') {
-        lines.push((value.checked ? '☑ ' : '□ ') + content);
+        lines.push((value.checked ? '☑ ' : '□ ') + blockText);
       } else if (type === 'quote' || type === 'callout' || type === 'code') {
-        lines.push(content);
+        lines.push(blockText);
       } else if (type === 'divider') {
         lines.push('────────');
-      } else if (content) {
-        lines.push(content);
+      } else if (blockText) {
+        lines.push(blockText);
       }
 
       if (block.has_children) {
-        const nested = await getBlockText(block.id);
-        if (nested) {
-          lines.push(nested.split('\n').map(line => '  ' + line).join('\n'));
+        const nested = await getBlockContent(block.id);
+        if (nested.text) {
+          lines.push(nested.text.split('\\n').map(line => '  ' + line).join('\\n'));
         }
+        images.push(...nested.images);
       }
     }
 
     cursor = result.has_more ? result.next_cursor : undefined;
   } while (cursor);
 
-  return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  return {
+    text: lines.join('\\n').replace(/\\n{3,}/g, '\\n\\n').trim(),
+    images
+  };
 }
 
 const pageStubs = await getAllPages();
@@ -149,7 +168,8 @@ for (const stub of pageStubs) {
   const page = await notion('/pages/' + stub.id);
   const properties = page.properties ?? {};
   const title = propText(properties.Title) || propText(properties.Name) || 'Untitled entry';
-  const body = await getBlockText(page.id);
+  const pageContent = await getBlockContent(page.id);
+  const body = pageContent.text;
 
   entries.push({
     id: page.id,
@@ -163,7 +183,8 @@ for (const stub of pageStubs) {
     aiSynthesis: propText(properties['AI synthesis']),
     openQuestions: propText(properties['Open questions']),
     myPosition: propText(properties['My position']),
-    body
+    body,
+    images: pageContent.images
   });
 }
 
